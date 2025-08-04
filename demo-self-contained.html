@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="page-title">Loading...</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .slide-in {
+            animation: slideIn 0.3s ease-out;
+        }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        .website-content img {
+            max-width: 100%;
+            height: auto;
+        }
+        .business-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+        .loading-dots::after {
+            content: '';
+            animation: dots 1.5s steps(5, end) infinite;
+        }
+        @keyframes dots {
+            0%, 20% { content: ''; }
+            40% { content: '.'; }
+            60% { content: '..'; }
+            80%, 100% { content: '...'; }
+        }
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #ef4444;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal {
+            backdrop-filter: blur(5px);
+        }
+        .form-success {
+            background: linear-gradient(45deg, #10b981, #059669);
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gray-50">
+    <!-- Loading State -->
+    <div id="loading" class="flex items-center justify-center min-h-screen bg-gradient-to-br from-blue-500 to-purple-600 text-white">
+        <div class="text-center">
+            <div class="text-6xl mb-6">🌐</div>
+            <h1 class="text-3xl font-bold mb-4">Generating Your Website</h1>
+            <p class="text-lg mb-4">Creating a complete business experience<span class="loading-dots"></span></p>
+            <div class="w-64 bg-white bg-opacity-20 rounded-full h-2 mx-auto">
+                <div id="progress-bar" class="bg-white h-2 rounded-full transition-all duration-1000" style="width: 0%"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Website Container -->
+    <div id="website" class="hidden">
+        <!-- Website Header -->
+        <header id="site-header" class="sticky top-0 z-50">
+            <!-- Header content will be dynamically generated -->
+        </header>
+
+        <!-- Website Content -->
+        <main id="site-content">
+            <!-- Page content will be dynamically generated -->
+        </main>
+
+        <!-- Website Footer -->
+        <footer id="site-footer" class="bg-gray-800 text-white py-12">
+            <!-- Footer content will be dynamically generated -->
+        </footer>
+
+        <!-- Explore Another Business (Hidden until needed) -->
+        <div id="explore-another" class="hidden fixed bottom-6 right-6 z-50">
+            <button onclick="generateNewWebsite()" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-full shadow-lg transition-all duration-200 transform hover:scale-105 flex items-center space-x-2">
+                <span>🌐</span>
+                <span>Explore Another Business</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Modal Container -->
+    <div id="modal-container" class="fixed inset-0 bg-black bg-opacity-50 modal hidden z-50 flex items-center justify-center p-4">
+        <div id="modal-content" class="bg-white rounded-xl shadow-2xl max-w-2xl w-full max-h-96 overflow-y-auto">
+            <!-- Modal content will be inserted here -->
+        </div>
+    </div>
+
+    <script>
+        // Global state
+        let currentWebsite = null;
+        let currentPage = 'home';
+        let cartItems = [];
+        let selectedServices = [];
+        let formData = {};
+        let businessData = {};
+
+        // Business templates with complete functionality
+        const businessTemplates = {
+            'saas-platform': {
+                name: 'CloudFlow Pro',
+                tagline: 'Streamline Your Workflow',
+                type: 'SaaS Platform',
+                industry: 'Technology',
+                colorScheme: {
+                    primary: 'bg-blue-600',
+                    secondary: 'bg-blue-50',
+                    accent: 'text-blue-600',
+                    text: 'text-gray-900',
+                    button: 'bg-blue-600 hover:bg-blue-700 text-white'
+                },
+                pages: {
+                    home: {
+                        hero: {
+                            headline: 'Automate Your Business Processes',
+                            description: 'CloudFlow Pro helps teams collaborate efficiently with powerful automation tools, real-time analytics, and seamless integrations.',
+                            cta: { text: 'Start Free Trial', action: 'showTrialForm' },
+                            image: 'dashboard-preview.jpg'
+                        },
+                        features: [
+                            { name: 'Workflow Automation', description: 'Automate repetitive tasks and focus on what matters most' },
+                            { name: 'Real-time Analytics', description: 'Get insights into your team\'s productivity and performance' },
+                            { name: 'Team Collaboration', description: 'Work together seamlessly with built-in communication tools' },
+                            { name: 'Third-party Integrations', description: 'Connect with 500+ popular business tools' }
+                        ]
+                    },
+                    trial: {
+                        headline: 'Start Your 14-Day Free Trial',
+                        description: 'No credit card required. Full access to all features.',
+                        form: {
+                            fields: [
+                                { name: 'fullName', label: 'Full Name', type: 'text', required: true },
+                                { name: 'email', label: 'Work Email', type: 'email', required: true },
+                                { name: 'company', label: 'Company Name', type: 'text', required: true },
+                                { name: 'teamSize', label: 'Team Size', type: 'select', options: ['1-5', '6-20', '21-50', '50+'], required: true }
+                            ],
+                            submitText: 'Start My Free Trial'
+                        },
+                        benefits: [
+                            'Full access to all premium features',
+                            'Unlimited projects and team members',
+                            'Priority customer support',
+                            'Free onboarding session'
+                        ]
+                    },
+                    pricing: {
+                        headline: 'Choose Your Plan',
+                        plans: [
+                            {
+                                name: 'Starter',
+                                price: '$19/month',
+                                features: ['Up to 5 team members', 'Basic automation', 'Email support', '10GB storage'],
+                                cta: 'Start Free Trial'
+                            },
+                            {
+                                name: 'Professional',
+                                price: '$49/month',
+                                features: ['Up to 25 team members', 'Advanced automation', 'Priority support', '100GB storage', 'Custom integrations'],
+                                cta: 'Start Free Trial',
+                                popular: true
+                            },
+                            {
+                                name: 'Enterprise',
+                                price: 'Custom',
+                                features: ['Unlimited team members', 'White-label solution', 'Dedicated support', 'Unlimited storage', 'Custom development'],
+                                cta: 'Contact Sales'
+                            }
+                        ]
+                    }
+                },
+                contact: {
+                    phone: '(555) 123-4567',
+                    email: 'hello@cloudflowpro.com',
+                    address: '123 Tech Street, San Francisco, CA 94105'
+                }
+            },
+            'fine-dining': {
+                name: 'Bella Vista',
+                tagline: 'An Unforgettable Culinary Journey',
+                type: 'Fine Dining Restaurant',
+                industry: 'Restaurant',
+                colorScheme: {
+                    primary: 'bg-amber-800',
+                    secondary: 'bg-amber-50',
+                    accent: 'text-amber-800',
+                    text: 'text-gray-900',
+                    button: 'bg-amber-800 hover:bg-amber-900 text-white'
+                },
+                pages: {
+                    home: {
+                        hero: {
+                            headline: 'Welcome to Bella Vista',
+                            description: 'Experience exceptional fine dining with our seasonal menu crafted from locally sourced ingredients. Our award-winning chef creates memorable dishes in an elegant atmosphere.',
+                            cta: { text: 'Make Reservation', action: 'showReservationForm' },
+                            image: 'restaurant-interior.jpg'
+                        },
+                        features: [
+                            { name: 'Seasonal Menu', description: 'Fresh ingredients sourced locally and seasonally' },
+                            { name: 'Wine Pairing', description: 'Expertly curated wines to complement every dish' },
+                            { name: 'Private Dining', description: 'Exclusive spaces for special occasions and events' },
+                            { name: 'Chef\'s Table', description: 'Front-row seat to our culinary artistry' }
+                        ]
+                    },
+                    reservation: {
+                        headline: 'Reserve Your Table',
+                        description: 'Book your unforgettable dining experience at Bella Vista.',
+                        form: {
+                            fields: [
+                                { name: 'name', label: 'Full Name', type: 'text', required: true },
+                                { name: 'email', label: 'Email Address', type: 'email', required: true },
+                                { name: 'phone', label: 'Phone Number', type: 'tel', required: true },
+                                { name: 'date', label: 'Preferred Date', type: 'date', required: true },
+                                { name: 'time', label: 'Preferred Time', type: 'select', options: ['5:00 PM', '5:30 PM', '6:00 PM', '6:30 PM', '7:00 PM', '7:30 PM', '8:00 PM', '8:30 PM'], required: true },
+                                { name: 'guests', label: 'Number of Guests', type: 'select', options: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10+'], required: true },
+                                { name: 'occasion', label: 'Special Occasion', type: 'select', options: ['None', 'Birthday', 'Anniversary', 'Business Dinner', 'Date Night', 'Other'] },
+                                { name: 'requests', label: 'Special Requests', type: 'textarea', placeholder: 'Dietary restrictions, seating preferences, etc.' }
+                            ],
+                            submitText: 'Confirm Reservation'
+                        },
+                        services: [
+                            { name: 'Wine Pairing', price: '+$45/person', description: 'Sommelier-selected wines for each course' },
+                            { name: 'Chef\'s Table', price: '+$85/person', description: 'Exclusive dining experience with the chef' },
+                            { name: 'Private Dining Room', price: '+$200', description: 'Exclusive room for your party (up to 12 guests)' }
+                        ]
+                    },
+                    menu: {
+                        headline: 'Our Menu',
+                        categories: [
+                            {
+                                name: 'Appetizers',
+                                items: [
+                                    { name: 'Seared Scallops', price: '$24', description: 'Pan-seared diver scallops with cauliflower purée and crispy pancetta' },
+                                    { name: 'Tuna Tartare', price: '$22', description: 'Fresh yellowfin tuna with avocado, cucumber, and sesame oil' },
+                                    { name: 'Foie Gras', price: '$28', description: 'Pan-seared foie gras with cherry gastrique and brioche' }
+                                ]
+                            },
+                            {
+                                name: 'Main Courses',
+                                items: [
+                                    { name: 'Wagyu Beef Tenderloin', price: '$65', description: 'Grade A5 wagyu with roasted vegetables and red wine reduction' },
+                                    { name: 'Chilean Sea Bass', price: '$42', description: 'Miso-glazed sea bass with forbidden rice and bok choy' },
+                                    { name: 'Duck Confit', price: '$38', description: 'Traditional duck confit with garlic potatoes and cherry sauce' }
+                                ]
+                            },
+                            {
+                                name: 'Desserts',
+                                items: [
+                                    { name: 'Chocolate Soufflé', price: '$16', description: 'Dark chocolate soufflé with vanilla bean ice cream' },
+                                    { name: 'Crème Brûlée', price: '$14', description: 'Traditional vanilla crème brûlée with fresh berries' },
+                                    { name: 'Tiramisu', price: '$12', description: 'House-made tiramisu with espresso and mascarpone' }
+                                ]
+                            }
+                        ]
+                    }
+                },
+                contact: {
+                    phone: '(555) 234-5678',
+                    email: 'reservations@bellavista.com',
+                    address: '456 Culinary Boulevard, Napa Valley, CA 94558'
+                }
+            }
+        };
+
+        // Initialize website generation
+        async function initializeWebsite() {
+            showLoading();
+            
+            // Simulate website generation
+            await simulateGeneration();
+            
+            // Select random business type
+            const businessTypes = Object.keys(businessTemplates);
+            const selectedType = businessTypes[Math.floor(Math.random() * businessTypes.length)];
+            
+            currentWebsite = businessTemplates[selectedType];
+            businessData = { ...currentWebsite };
+            
+            renderWebsite();
+        }
+
+        async function simulateGeneration() {
+            const progressBar = document.getElementById('progress-bar');
+            const steps = [
+                { progress: 20, delay: 500 },
+                { progress: 40, delay: 700 },
+                { progress: 60, delay: 600 },
+                { progress: 80, delay: 800 },
+                { progress: 100, delay: 500 }
+            ];
+
+            for (const step of steps) {
+                await new Promise(resolve => setTimeout(resolve, step.delay));
+                progressBar.style.width = step.progress + '%';
+            }
+        }
+
+        function showLoading() {
+            document.getElementById('loading').classList.remove('hidden');
+            document.getElementById('website').classList.add('hidden');
+        }
+
+        function hideLoading() {
+            document.getElementById('loading').classList.add('hidden');
+            document.getElementById('website').classList.remove('hidden');
+            
+            // Show explore button after 10 seconds
+            setTimeout(() => {
+                document.getElementById('explore-another').classList.remove('hidden');
+            }, 10000);
+        }
+
+        function renderWebsite() {
+            document.getElementById('page-title').textContent = currentWebsite.name;
+            renderHeader();
+            renderPage(currentPage);
+            renderFooter();
+            hideLoading();
+        }
+
+        function renderHeader() {
+            const header = document.getElementById('site-header');
+            const { name, tagline, colorScheme } = currentWebsite;
+            
+            header.innerHTML = `
+                <div class="${colorScheme.primary} text-white shadow-lg">
+                    <div class="max-w-7xl mx-auto px-4 py-4">
+                        <div class="flex justify-between items-center">
+                            <div onclick="navigateToPage('home')" class="cursor-pointer">
+                                <h1 class="text-2xl font-bold">${name}</h1>
+                                <p class="text-sm opacity-90">${tagline}</p>
+                            </div>
+                            <nav class="hidden md:flex space-x-6">
+                                <button onclick="navigateToPage('home')" class="hover:text-opacity-80 ${currentPage === 'home' ? 'border-b-2 border-white' : ''}">Home</button>
+                                ${currentWebsite.pages.menu ? `<button onclick="navigateToPage('menu')" class="hover:text-opacity-80 ${currentPage === 'menu' ? 'border-b-2 border-white' : ''}">Menu</button>` : ''}
+                                ${currentWebsite.pages.pricing ? `<button onclick="navigateToPage('pricing')" class="hover:text-opacity-80 ${currentPage === 'pricing' ? 'border-b-2 border-white' : ''}">Pricing</button>` : ''}
+                                <button onclick="navigateToPage('about')" class="hover:text-opacity-80 ${currentPage === 'about' ? 'border-b-2 border-white' : ''}">About</button>
+                                <button onclick="navigateToPage('contact')" class="hover:text-opacity-80 ${currentPage === 'contact' ? 'border-b-2 border-white' : ''}">Contact</button>
+                                ${cartItems.length > 0 ? `
+                                    <button onclick="showCart()" class="relative hover:text-opacity-80">
+                                        🛒 Cart
+                                        <span class="cart-badge">${cartItems.length}</span>
+                                    </button>
+                                ` : ''}
+                            </nav>
+                            <div class="md:hidden">
+                                <button onclick="toggleMobileMenu()" class="text-white">☰</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderPage(page) {
+            const content = document.getElementById('site-content');
+            
+            switch (page) {
+                case 'home':
+                    renderHomePage(content);
+                    break;
+                case 'trial':
+                    renderTrialPage(content);
+                    break;
+                case 'reservation':
+                    renderReservationPage(content);
+                    break;
+                case 'menu':
+                    renderMenuPage(content);
+                    break;
+                case 'pricing':
+                    renderPricingPage(content);
+                    break;
+                case 'about':
+                    renderAboutPage(content);
+                    break;
+                case 'contact':
+                    renderContactPage(content);
+                    break;
+                default:
+                    renderHomePage(content);
+            }
+        }
+
+        function renderHomePage(container) {
+            const { pages, colorScheme } = currentWebsite;
+            const { hero, features } = pages.home;
+            
+            container.innerHTML = `
+                <div class="fade-in">
+                    <!-- Hero Section -->
+                    <section class="py-20 px-6 ${colorScheme.secondary}">
+                        <div class="max-w-6xl mx-auto text-center">
+                            <h2 class="text-5xl font-bold ${colorScheme.text} mb-6">${hero.headline}</h2>
+                            <p class="text-xl ${colorScheme.text} opacity-80 mb-8 max-w-3xl mx-auto leading-relaxed">
+                                ${hero.description}
+                            </p>
+                            <button onclick="${hero.cta.action}()" class="${colorScheme.button} px-8 py-4 rounded-lg font-semibold text-lg transition-all duration-200 transform hover:scale-105">
+                                ${hero.cta.text}
+                            </button>
+                        </div>
+                    </section>
+
+                    <!-- Features Section -->
+                    <section class="py-16 px-6">
+                        <div class="max-w-6xl mx-auto">
+                            <h3 class="text-3xl font-bold ${colorScheme.text} mb-12 text-center">Why Choose ${currentWebsite.name}?</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                                ${features.map(feature => `
+                                    <div class="bg-white p-6 rounded-lg shadow-md business-card transition-all duration-200">
+                                        <h4 class="text-xl font-semibold ${colorScheme.accent} mb-3">${feature.name}</h4>
+                                        <p class="text-gray-600">${feature.description}</p>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            `;
+        }
+
+        function renderTrialPage(container) {
+            const { pages, colorScheme } = currentWebsite;
+            const { headline, description, form, benefits } = pages.trial;
+            
+            container.innerHTML = `
+                <div class="fade-in py-16 px-6">
+                    <div class="max-w-4xl mx-auto">
+                        <div class="text-center mb-12">
+                            <h2 class="text-4xl font-bold ${colorScheme.text} mb-6">${headline}</h2>
+                            <p class="text-xl ${colorScheme.text} opacity-80">${description}</p>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                            <!-- Trial Form -->
+                            <div class="bg-white p-8 rounded-xl shadow-lg">
+                                <form id="trial-form" onsubmit="submitTrialForm(event)">
+                                    ${form.fields.map(field => {
+                                        if (field.type === 'select') {
+                                            return `
+                                                <div class="mb-6">
+                                                    <label class="block text-sm font-medium text-gray-700 mb-2">${field.label}${field.required ? ' *' : ''}</label>
+                                                    <select name="${field.name}" ${field.required ? 'required' : ''} class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                                        <option value="">Select ${field.label}</option>
+                                                        ${field.options.map(option => `<option value="${option}">${option}</option>`).join('')}
+                                                    </select>
+                                                </div>
+                                            `;
+                                        } else {
+                                            return `
+                                                <div class="mb-6">
+                                                    <label class="block text-sm font-medium text-gray-700 mb-2">${field.label}${field.required ? ' *' : ''}</label>
+                                                    <input type="${field.type}" name="${field.name}" ${field.required ? 'required' : ''} class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                                </div>
+                                            `;
+                                        }
+                                    }).join('')}
+                                    
+                                    <button type="submit" class="${colorScheme.button} px-6 py-3 rounded-lg font-semibold w-full transition-all duration-200">
+                                        ${form.submitText}
+                                    </button>
+                                </form>
+                            </div>
+                            
+                            <!-- Benefits -->
+                            <div class="bg-${colorScheme.secondary} p-8 rounded-xl">
+                                <h3 class="text-2xl font-bold ${colorScheme.text} mb-6">What's Included</h3>
+                                <ul class="space-y-4">
+                                    ${benefits.map(benefit => `
+                                        <li class="flex items-start space-x-3">
+                                            <span class="text-green-500 font-bold">✓</span>
+                                            <span class="${colorScheme.text}">${benefit}</span>
+                                        </li>
+                                    `).join('')}
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderReservationPage(container) {
+            const { pages, colorScheme } = currentWebsite;
+            const { headline, description, form, services } = pages.reservation;
+            
+            container.innerHTML = `
+                <div class="fade-in py-16 px-6">
+                    <div class="max-w-6xl mx-auto">
+                        <div class="text-center mb-12">
+                            <h2 class="text-4xl font-bold ${colorScheme.text} mb-6">${headline}</h2>
+                            <p class="text-xl ${colorScheme.text} opacity-80">${description}</p>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+                            <!-- Reservation Form -->
+                            <div class="lg:col-span-2 bg-white p-8 rounded-xl shadow-lg">
+                                <form id="reservation-form" onsubmit="submitReservationForm(event)">
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                        ${form.fields.map(field => {
+                                            const colSpan = field.type === 'textarea' ? 'md:col-span-2' : '';
+                                            
+                                            if (field.type === 'select') {
+                                                return `
+                                                    <div class="${colSpan}">
+                                                        <label class="block text-sm font-medium text-gray-700 mb-2">${field.label}${field.required ? ' *' : ''}</label>
+                                                        <select name="${field.name}" ${field.required ? 'required' : ''} class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-amber-500">
+                                                            <option value="">Select ${field.label}</option>
+                                                            ${field.options.map(option => `<option value="${option}">${option}</option>`).join('')}
+                                                        </select>
+                                                    </div>
+                                                `;
+                                            } else if (field.type === 'textarea') {
+                                                return `
+                                                    <div class="${colSpan}">
+                                                        <label class="block text-sm font-medium text-gray-700 mb-2">${field.label}</label>
+                                                        <textarea name="${field.name}" rows="3" placeholder="${field.placeholder || ''}" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-amber-500"></textarea>
+                                                    </div>
+                                                `;
+                                            } else {
+                                                return `
+                                                    <div class="${colSpan}">
+                                                        <label class="block text-sm font-medium text-gray-700 mb-2">${field.label}${field.required ? ' *' : ''}</label>
+                                                        <input type="${field.type}" name="${field.name}" ${field.required ? 'required' : ''} class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-amber-500">
+                                                    </div>
+                                                `;
+                                            }
+                                        }).join('')}
+                                    </div>
+                                    
+                                    <div class="mt-8">
+                                        <button type="submit" class="${colorScheme.button} px-8 py-3 rounded-lg font-semibold w-full transition-all duration-200">
+                                            ${form.submitText}
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                            
+                            <!-- Additional Services -->
+                            <div class="space-y-6">
+                                <div class="bg-${colorScheme.secondary} p-6 rounded-xl">
+                                    <h3 class="text-xl font-bold ${colorScheme.text} mb-4">Enhance Your Experience</h3>
+                                    <div class="space-y-4">
+                                        ${services.map((service, index) => `
+                                            <label class="flex items-start space-x-3 cursor-pointer">
+                                                <input type="checkbox" name="services" value="${service.name}" onchange="toggleService('${service.name}', '${service.price}', this.checked)" class="mt-1">
+                                                <div>
+                                                    <div class="font-semibold ${colorScheme.text}">${service.name}</div>
+                                                    <div class="text-sm ${colorScheme.accent} font-medium">${service.price}</div>
+                                                    <div class="text-sm text-gray-600">${service.description}</div>
+                                                </div>
+                                            </label>
+                                        `).join('')}
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-white p-6 rounded-xl shadow-md">
+                                    <h4 class="font-bold ${colorScheme.text} mb-2">Need to change your reservation?</h4>
+                                    <p class="text-sm text-gray-600 mb-4">Call us at ${currentWebsite.contact.phone} or email ${currentWebsite.contact.email}</p>
+                                    <button onclick="navigateToPage('contact')" class="text-${colorScheme.accent.split('-')[1]}-600 hover:underline text-sm">Contact Us</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderMenuPage(container) {
+            const { pages, colorScheme } = currentWebsite;
+            const { headline, categories } = pages.menu;
+            
+            container.innerHTML = `
+                <div class="fade-in py-16 px-6">
+                    <div class="max-w-6xl mx-auto">
+                        <div class="text-center mb-12">
+                            <h2 class="text-4xl font-bold ${colorScheme.text} mb-6">${headline}</h2>
+                            <p class="text-xl ${colorScheme.text} opacity-80">Crafted with passion, served with pride</p>
+                        </div>
+                        
+                        <div class="space-y-12">
+                            ${categories.map(category => `
+                                <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                                    <div class="${colorScheme.primary} text-white p-6">
+                                        <h3 class="text-2xl font-bold">${category.name}</h3>
+                                    </div>
+                                    <div class="p-6">
+                                        <div class="space-y-6">
+                                            ${category.items.map(item => `
+                                                <div class="flex justify-between items-start border-b border-gray-200 pb-4">
+                                                    <div class="flex-1">
+                                                        <h4 class="text-lg font-semibold ${colorScheme.text} mb-2">${item.name}</h4>
+                                                        <p class="text-gray-600 text-sm leading-relaxed">${item.description}</p>
+                                                    </div>
+                                                    <div class="ml-4 text-right">
+                                                        <div class="text-lg font-bold ${colorScheme.accent}">${item.price}</div>
+                                                    </div>
+                                                </div>
+                                            `).join('')}
+                                        </div>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                        
+                        <div class="text-center mt-12">
+                            <button onclick="showReservationForm()" class="${colorScheme.button} px-8 py-4 rounded-lg font-semibold text-lg transition-all duration-200">
+                                Make a Reservation
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderPricingPage(container) {
+            const { pages, colorScheme } = currentWebsite;
+            const { headline, plans } = pages.pricing;
+            
+            container.innerHTML = `
+                <div class="fade-in py-16 px-6">
+                    <div class="max-w-6xl mx-auto">
+                        <div class="text-center mb-12">
+                            <h2 class="text-4xl font-bold ${colorScheme.text} mb-6">${headline}</h2>
+                            <p class="text-xl ${colorScheme.text} opacity-80">Find the perfect plan for your needs</p>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                            ${plans.map(plan => `
+                                <div class="bg-white rounded-xl shadow-lg overflow-hidden ${plan.popular ? 'ring-4 ring-blue-500 relative' : ''}">
+                                    ${plan.popular ? '<div class="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-blue-500 text-white px-4 py-1 rounded-full text-sm font-semibold">Most Popular</div>' : ''}
+                                    <div class="p-8">
+                                        <h3 class="text-2xl font-bold ${colorScheme.text} mb-2">${plan.name}</h3>
+                                        <div class="text-4xl font-bold ${colorScheme.accent} mb-6">${plan.price}</div>
+                                        
+                                        <ul class="space-y-3 mb-8">
+                                            ${plan.features.map(feature => `
+                                                <li class="flex items-center space-x-3">
+                                                    <span class="text-green-500">✓</span>
+                                                    <span class="text-gray-600">${feature}</span>
+                                                </li>
+                                            `).join('')}
+                                        </ul>
+                                        
+                                        <button onclick="${plan.cta === 'Contact Sales' ? 'navigateToPage(\'contact\')' : 'showTrialForm()'}" class="${colorScheme.button} w-full px-6 py-3 rounded-lg font-semibold transition-all duration-200">
+                                            ${plan.cta}
+                                        </button>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderAboutPage(container) {
+            const { colorScheme } = currentWebsite;
+            
+            container.innerHTML = `
+                <div class="fade-in py-16 px-6">
+                    <div class="max-w-4xl mx-auto">
+                        <div class="text-center mb-12">
+                            <h2 class="text-4xl font-bold ${colorScheme.text} mb-6">About ${currentWebsite.name}</h2>
+                            <p class="text-xl ${colorScheme.text} opacity-80">Our story, mission, and values</p>
+                        </div>
+                        
+                        <div class="prose prose-lg max-w-none">
+                            <div class="bg-white p-8 rounded-xl shadow-lg mb-8">
+                                <h3 class="text-2xl font-bold ${colorScheme.text} mb-4">Our Story</h3>
+                                <p class="text-gray-600 leading-relaxed mb-4">
+                                    ${currentWebsite.industry === 'Technology' ? 
+                                        `Founded in 2018, ${currentWebsite.name} emerged from a simple observation: businesses were struggling with inefficient workflows and outdated processes. Our team of experienced engineers and product designers came together with a mission to build tools that actually solve real problems.` :
+                                        `${currentWebsite.name} opened its doors in 2012 with a vision to create extraordinary experiences for our guests. What started as a small family dream has grown into a beloved establishment that brings together exceptional cuisine, warm hospitality, and an atmosphere that makes every visit memorable.`
+                                    }
+                                </p>
+                                <p class="text-gray-600 leading-relaxed">
+                                    ${currentWebsite.industry === 'Technology' ? 
+                                        `Today, we serve thousands of businesses worldwide, helping them streamline operations, improve collaboration, and achieve their goals more efficiently. Our commitment to innovation and customer success drives everything we do.` :
+                                        `Our commitment to quality extends beyond our kitchen to every aspect of the dining experience. From locally sourced ingredients to attentive service, we believe that attention to detail makes all the difference.`
+                                    }
+                                </p>
+                            </div>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                                <div class="bg-${colorScheme.secondary} p-6 rounded-xl">
+                                    <h4 class="text-xl font-bold ${colorScheme.text} mb-3">Our Mission</h4>
+                                    <p class="text-gray-600">
+                                        ${currentWebsite.industry === 'Technology' ? 
+                                            'To empower businesses with innovative technology solutions that drive growth, efficiency, and success in an increasingly digital world.' :
+                                            'To provide an exceptional dining experience that celebrates culinary artistry while creating lasting memories for our guests.'
+                                        }
+                                    </p>
+                                </div>
+                                
+                                <div class="bg-${colorScheme.secondary} p-6 rounded-xl">
+                                    <h4 class="text-xl font-bold ${colorScheme.text} mb-3">Our Values</h4>
+                                    <ul class="text-gray-600 space-y-2">
+                                        ${currentWebsite.industry === 'Technology' ? 
+                                            '<li>• Innovation in everything we do</li><li>• Customer success is our priority</li><li>• Transparency and trust</li><li>• Continuous improvement</li>' :
+                                            '<li>• Excellence in culinary craft</li><li>• Warm, genuine hospitality</li><li>• Sustainable practices</li><li>• Community connection</li>'
+                                        }
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderContactPage(container) {
+            const { contact, colorScheme } = currentWebsite;
+            
+            container.innerHTML = `
+                <div class="fade-in py-16 px-6">
+                    <div class="max-w-6xl mx-auto">
+                        <div class="text-center mb-12">
+                            <h2 class="text-4xl font-bold ${colorScheme.text} mb-6">Contact Us</h2>
+                            <p class="text-xl ${colorScheme.text} opacity-80">We'd love to hear from you</p>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                            <!-- Contact Form -->
+                            <div class="bg-white p-8 rounded-xl shadow-lg">
+                                <h3 class="text-2xl font-bold ${colorScheme.text} mb-6">Send us a message</h3>
+                                <form id="contact-form" onsubmit="submitContactForm(event)">
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                        <div>
+                                            <label class="block text-sm font-medium text-gray-700 mb-2">First Name *</label>
+                                            <input type="text" name="firstName" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                        </div>
+                                        <div>
+                                            <label class="block text-sm font-medium text-gray-700 mb-2">Last Name *</label>
+                                            <input type="text" name="lastName" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                        </div>
+                                        <div class="md:col-span-2">
+                                            <label class="block text-sm font-medium text-gray-700 mb-2">Email *</label>
+                                            <input type="email" name="email" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                        </div>
+                                        <div class="md:col-span-2">
+                                            <label class="block text-sm font-medium text-gray-700 mb-2">Subject</label>
+                                            <input type="text" name="subject" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                        </div>
+                                        <div class="md:col-span-2">
+                                            <label class="block text-sm font-medium text-gray-700 mb-2">Message *</label>
+                                            <textarea name="message" rows="4" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                                        </div>
+                                    </div>
+                                    
+                                    <button type="submit" class="${colorScheme.button} px-6 py-3 rounded-lg font-semibold w-full mt-6 transition-all duration-200">
+                                        Send Message
+                                    </button>
+                                </form>
+                            </div>
+                            
+                            <!-- Contact Information -->
+                            <div class="space-y-8">
+                                <div class="bg-${colorScheme.secondary} p-8 rounded-xl">
+                                    <h3 class="text-2xl font-bold ${colorScheme.text} mb-6">Get in touch</h3>
+                                    
+                                    <div class="space-y-4">
+                                        <div class="flex items-center space-x-4">
+                                            <div class="w-12 h-12 ${colorScheme.primary} text-white rounded-full flex items-center justify-center">
+                                                📞
+                                            </div>
+                                            <div>
+                                                <div class="font-semibold ${colorScheme.text}">Phone</div>
+                                                <div class="text-gray-600">${contact.phone}</div>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="flex items-center space-x-4">
+                                            <div class="w-12 h-12 ${colorScheme.primary} text-white rounded-full flex items-center justify-center">
+                                                ✉️
+                                            </div>
+                                            <div>
+                                                <div class="font-semibold ${colorScheme.text}">Email</div>
+                                                <div class="text-gray-600">${contact.email}</div>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="flex items-center space-x-4">
+                                            <div class="w-12 h-12 ${colorScheme.primary} text-white rounded-full flex items-center justify-center">
+                                                📍
+                                            </div>
+                                            <div>
+                                                <div class="font-semibold ${colorScheme.text}">Address</div>
+                                                <div class="text-gray-600">${contact.address}</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-white p-8 rounded-xl shadow-lg">
+                                    <h4 class="text-xl font-bold ${colorScheme.text} mb-4">Business Hours</h4>
+                                    <div class="space-y-2 text-gray-600">
+                                        ${currentWebsite.industry === 'Restaurant' ? 
+                                            '<div>Monday - Thursday: 5:00 PM - 10:00 PM</div><div>Friday - Saturday: 5:00 PM - 11:00 PM</div><div>Sunday: 5:00 PM - 9:00 PM</div>' :
+                                            '<div>Monday - Friday: 9:00 AM - 6:00 PM</div><div>Saturday: 10:00 AM - 4:00 PM</div><div>Sunday: Closed</div>'
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderFooter() {
+            const footer = document.getElementById('site-footer');
+            const { name, contact, colorScheme } = currentWebsite;
+            
+            footer.innerHTML = `
+                <div class="max-w-6xl mx-auto px-6">
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                        <div class="md:col-span-2">
+                            <h3 class="text-2xl font-bold text-white mb-4">${name}</h3>
+                            <p class="text-gray-300 mb-4">${currentWebsite.tagline}</p>
+                            <div class="flex space-x-4">
+                                <a href="#" class="text-gray-300 hover:text-white">📘</a>
+                                <a href="#" class="text-gray-300 hover:text-white">🐦</a>
+                                <a href="#" class="text-gray-300 hover:text-white">📷</a>
+                                <a href="#" class="text-gray-300 hover:text-white">💼</a>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <h4 class="text-lg font-semibold text-white mb-4">Quick Links</h4>
+                            <ul class="space-y-2">
+                                <li><button onclick="navigateToPage('home')" class="text-gray-300 hover:text-white">Home</button></li>
+                                <li><button onclick="navigateToPage('about')" class="text-gray-300 hover:text-white">About</button></li>
+                                ${currentWebsite.pages.menu ? `<li><button onclick="navigateToPage('menu')" class="text-gray-300 hover:text-white">Menu</button></li>` : ''}
+                                ${currentWebsite.pages.pricing ? `<li><button onclick="navigateToPage('pricing')" class="text-gray-300 hover:text-white">Pricing</button></li>` : ''}
+                                <li><button onclick="navigateToPage('contact')" class="text-gray-300 hover:text-white">Contact</button></li>
+                            </ul>
+                        </div>
+                        
+                        <div>
+                            <h4 class="text-lg font-semibold text-white mb-4">Contact Info</h4>
+                            <div class="text-gray-300 space-y-2">
+                                <div>${contact.phone}</div>
+                                <div>${contact.email}</div>
+                                <div class="text-sm">${contact.address}</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="border-t border-gray-700 pt-8 flex flex-col md:flex-row justify-between items-center">
+                        <div class="text-gray-300 text-sm">
+                            © 2024 ${name}. All rights reserved.
+                        </div>
+                        <div class="flex space-x-4 mt-4 md:mt-0">
+                            <a href="#" class="text-gray-300 hover:text-white text-sm">Privacy Policy</a>
+                            <a href="#" class="text-gray-300 hover:text-white text-sm">Terms of Service</a>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Navigation functions
+        function navigateToPage(page) {
+            currentPage = page;
+            renderHeader();
+            renderPage(page);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Form handlers
+        function showTrialForm() {
+            navigateToPage('trial');
+        }
+
+        function showReservationForm() {
+            navigateToPage('reservation');
+        }
+
+        function submitTrialForm(event) {
+            event.preventDefault();
+            const formData = new FormData(event.target);
+            
+            // Simulate form submission
+            showSuccessModal('Trial Started!', `Welcome aboard! We've sent setup instructions to ${formData.get('email')}. Your 14-day free trial begins now.`);
+        }
+
+        function submitReservationForm(event) {
+            event.preventDefault();
+            const formData = new FormData(event.target);
+            
+            const date = formData.get('date');
+            const time = formData.get('time');
+            const guests = formData.get('guests');
+            
+            showSuccessModal('Reservation Confirmed!', `Your table for ${guests} ${guests === '1' ? 'guest' : 'guests'} on ${date} at ${time} has been confirmed. We'll send you a confirmation email shortly.`);
+        }
+
+        function submitContactForm(event) {
+            event.preventDefault();
+            const formData = new FormData(event.target);
+            
+            showSuccessModal('Message Sent!', `Thank you for contacting us, ${formData.get('firstName')}! We'll get back to you within 24 hours.`);
+        }
+
+        function toggleService(serviceName, price, checked) {
+            if (checked) {
+                selectedServices.push({ name: serviceName, price });
+            } else {
+                selectedServices = selectedServices.filter(s => s.name !== serviceName);
+            }
+        }
+
+        function showSuccessModal(title, message) {
+            const modal = document.getElementById('modal-container');
+            const content = document.getElementById('modal-content');
+            
+            content.innerHTML = `
+                <div class="p-8 text-center form-success">
+                    <div class="text-6xl mb-4">✅</div>
+                    <h3 class="text-2xl font-bold text-white mb-4">${title}</h3>
+                    <p class="text-white opacity-90 mb-6">${message}</p>
+                    <button onclick="closeModal()" class="bg-white text-green-600 px-6 py-2 rounded-lg font-semibold hover:bg-gray-100 transition-colors">
+                        Close
+                    </button>
+                </div>
+            `;
+            
+            modal.classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('modal-container').classList.add('hidden');
+        }
+
+        function generateNewWebsite() {
+            // Reset state
+            currentPage = 'home';
+            cartItems = [];
+            selectedServices = [];
+            formData = {};
+            
+            // Hide explore button
+            document.getElementById('explore-another').classList.add('hidden');
+            
+            // Generate new website
+            initializeWebsite();
+        }
+
+        // Initialize on page load
+        window.addEventListener('load', initializeWebsite);
+        
+        // Close modal when clicking outside
+        document.getElementById('modal-container').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>

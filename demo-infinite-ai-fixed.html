@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infinite AI Internet - Polished Demo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Crimson+Text:wght@400;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --color-sage: #8FAA96;
+            --color-clay: #C8A882;
+            --color-stone: #8B7355;
+            --color-mist: #F5F1EB;
+            --color-charcoal: #2C3E50;
+            --color-warm-gray: #6B5A47;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+            letter-spacing: -0.01em;
+            line-height: 1.6;
+            color: #2d3748;
+        }
+        
+        /* Modern Typography System */
+        .font-display {
+            font-family: 'Crimson Text', Georgia, serif;
+        }
+        
+        h1 { font-weight: 700; letter-spacing: -0.025em; line-height: 1.1; }
+        h2 { font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; }
+        h3 { font-weight: 600; letter-spacing: -0.015em; line-height: 1.3; }
+        p { font-weight: 400; line-height: 1.7; }
+        
+        /* Natural shadows and borders */
+        .natural-shadow {
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08), 0 1px 4px rgba(0, 0, 0, 0.06);
+        }
+        
+        .subtle-border {
+            border: 1px solid rgba(139, 115, 85, 0.15);
+        }
+        
+        .organic-radius {
+            border-radius: 8px;
+        }
+        
+        /* Refined hover states */
+        .gentle-hover {
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .gentle-hover:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12), 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+        
+        /* Natural color palette */
+        .bg-sage { background-color: var(--color-sage); }
+        .bg-clay { background-color: var(--color-clay); }
+        .bg-stone { background-color: var(--color-stone); }
+        .bg-mist { background-color: var(--color-mist); }
+        .text-sage { color: var(--color-sage); }
+        .text-clay { color: var(--color-clay); }
+        .text-stone { color: var(--color-stone); }
+        .text-warm-gray { color: var(--color-warm-gray); }
+        
+        /* Professional gradients */
+        .gradient-sage {
+            background: linear-gradient(135deg, #8FAA96 0%, #A6C1AD 100%);
+        }
+        .gradient-clay {
+            background: linear-gradient(135deg, #C8A882 0%, #D4B896 100%);
+        }
+        .gradient-tech {
+            background: linear-gradient(135deg, #2C3E50 0%, #34495E 100%);
+        }
+        .gradient-food {
+            background: linear-gradient(135deg, #C8A882 0%, #E6D2B5 100%);
+        }
+        .gradient-creative {
+            background: linear-gradient(135deg, #8B7355 0%, #A0937D 100%);
+        }
+        .gradient-ecommerce {
+            background: linear-gradient(135deg, #9CAF88 0%, #B8CDB8 100%);
+        }
+        .gradient-finance {
+            background: linear-gradient(135deg, #5D737E 0%, #708B8D 100%);
+        }
+        .gradient-health {
+            background: linear-gradient(135deg, #8FAA96 0%, #A6C1AD 100%);
+        }
+        .gradient-education {
+            background: linear-gradient(135deg, #6B8E5A 0%, #8FAA96 100%);
+        }
+        .gradient-consulting {
+            background: linear-gradient(135deg, #8B7355 0%, #A0937D 100%);
+        }
+        
+        /* Loading animation */
+        .loading-pulse {
+            animation: gentle-pulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes gentle-pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.05); }
+        }
+        
+        /* Micro-interactions */
+        .button-primary {
+            background: var(--color-stone);
+            color: white;
+            font-weight: 500;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .button-primary:hover {
+            background: var(--color-warm-gray);
+            transform: translateY(-1px);
+        }
+        
+        .button-secondary {
+            background: transparent;
+            color: var(--color-stone);
+            font-weight: 500;
+            padding: 0.75rem 1.5rem;
+            border: 2px solid var(--color-stone);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .button-secondary:hover {
+            background: var(--color-stone);
+            color: white;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden backdrop-blur-sm">
+        <div class="bg-white rounded-lg p-8 text-center natural-shadow max-w-md mx-4">
+            <div class="loading-pulse mb-6">
+                <div class="w-16 h-16 mx-auto rounded-full bg-stone flex items-center justify-center">
+                    <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                    </svg>
+                </div>
+            </div>
+            <h3 class="text-xl font-semibold mb-2 font-display">Crafting Your Experience</h3>
+            <p class="text-warm-gray" id="loadingMessage">Analyzing context and creating content...</p>
+        </div>
+    </div>
+
+    <!-- Browser Navigation -->
+    <div class="bg-white border-b border-gray-200 p-4 natural-shadow">
+        <div class="flex items-center space-x-4 max-w-7xl mx-auto">
+            <div class="flex space-x-2">
+                <button onclick="goBack()" class="p-2 rounded-lg bg-gray-100 hover:bg-gray-200 disabled:opacity-50 transition-colors" id="backBtn" disabled>
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                    </svg>
+                </button>
+                <button onclick="goForward()" class="p-2 rounded-lg bg-gray-100 hover:bg-gray-200 disabled:opacity-50 transition-colors" id="forwardBtn" disabled>
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                    </svg>
+                </button>
+                <button onclick="refresh()" class="p-2 rounded-lg bg-gray-100 hover:bg-gray-200 transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                    </svg>
+                </button>
+            </div>
+            <div class="flex-1 bg-gray-100 rounded-lg px-4 py-2">
+                <span class="text-gray-600 text-sm font-mono" id="urlDisplay">ai-internet://welcome</span>
+            </div>
+            <div class="text-sm text-gray-500 font-medium">
+                Sites Explored: <span id="clickCounter" class="text-stone font-semibold">0</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <div id="websiteContainer" class="min-h-screen">
+        <!-- Enhanced Welcome Page -->
+        <div class="gradient-sage min-h-screen flex items-center justify-center relative overflow-hidden">
+            <!-- Subtle organic background elements -->
+            <div class="absolute inset-0 opacity-10">
+                <div class="absolute top-20 left-20 w-40 h-40 bg-white rounded-full opacity-20 blur-xl"></div>
+                <div class="absolute bottom-32 right-32 w-32 h-32 bg-white rounded-full opacity-15 blur-lg"></div>
+                <div class="absolute top-1/2 left-1/3 w-24 h-24 bg-white rounded-full opacity-10 blur-md"></div>
+                <div class="absolute top-1/4 right-1/4 w-16 h-16 bg-white rounded-full opacity-12 blur-sm"></div>
+            </div>
+            
+            <div class="max-w-6xl mx-auto text-center text-white p-8 relative z-10">
+                <div class="mb-12">
+                    <h1 class="text-7xl font-bold mb-6 tracking-tight font-display">The Infinite AI Internet</h1>
+                    <p class="text-2xl mb-6 font-light opacity-90">Every click creates a new world of possibilities</p>
+                    <p class="text-lg opacity-75 max-w-3xl mx-auto leading-relaxed">
+                        Experience the future of web browsing where artificial intelligence crafts 
+                        authentic, human-feeling websites tailored to your journey. No dead ends, 
+                        infinite exploration.
+                    </p>
+                </div>
+                
+                <!-- Enhanced category grid -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-16">
+                    <button onclick="generateSite(this, 'tech startup')" class="clickable-element bg-white bg-opacity-15 hover:bg-opacity-25 gentle-hover organic-radius p-8 natural-shadow backdrop-blur-sm group">
+                        <div class="text-5xl mb-4 group-hover:scale-110 transition-transform">💻</div>
+                        <div class="font-semibold text-lg mb-1">Technology</div>
+                        <div class="text-sm opacity-75">Innovation & Software</div>
+                    </button>
+                    <button onclick="generateSite(this, 'restaurant')" class="clickable-element bg-white bg-opacity-15 hover:bg-opacity-25 gentle-hover organic-radius p-8 natural-shadow backdrop-blur-sm group">
+                        <div class="text-5xl mb-4 group-hover:scale-110 transition-transform">🍽️</div>
+                        <div class="font-semibold text-lg mb-1">Culinary</div>
+                        <div class="text-sm opacity-75">Dining & Hospitality</div>
+                    </button>
+                    <button onclick="generateSite(this, 'design agency')" class="clickable-element bg-white bg-opacity-15 hover:bg-opacity-25 gentle-hover organic-radius p-8 natural-shadow backdrop-blur-sm group">
+                        <div class="text-5xl mb-4 group-hover:scale-110 transition-transform">🎨</div>
+                        <div class="font-semibold text-lg mb-1">Creative</div>
+                        <div class="text-sm opacity-75">Design & Branding</div>
+                    </button>
+                    <button onclick="generateSite(this, 'e-commerce')" class="clickable-element bg-white bg-opacity-15 hover:bg-opacity-25 gentle-hover organic-radius p-8 natural-shadow backdrop-blur-sm group">
+                        <div class="text-5xl mb-4 group-hover:scale-110 transition-transform">🛍️</div>
+                        <div class="font-semibold text-lg mb-1">Commerce</div>
+                        <div class="text-sm opacity-75">Retail & Shopping</div>
+                    </button>
+                </div>
+                
+                <!-- Call to action buttons -->
+                <div class="space-y-6">
+                    <button onclick="generateSite(this, 'explore ai features')" class="clickable-element button-primary px-12 py-4 text-lg font-semibold gentle-hover natural-shadow">
+                        Begin Your Journey
+                    </button>
+                    <div class="text-center">
+                        <button onclick="generateSite(this, 'learn about infinite internet')" class="clickable-element button-secondary px-10 py-3 font-medium gentle-hover">
+                            How It Works
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Enhanced features showcase -->
+                <div class="mt-16 grid md:grid-cols-3 gap-8 text-left">
+                    <div class="bg-white bg-opacity-10 p-6 organic-radius backdrop-blur-sm">
+                        <div class="text-3xl mb-3">✨</div>
+                        <h3 class="font-semibold text-lg mb-2">Human-Crafted Feel</h3>
+                        <p class="text-sm opacity-80 leading-relaxed">Every generated site feels authentic and professionally designed</p>
+                    </div>
+                    <div class="bg-white bg-opacity-10 p-6 organic-radius backdrop-blur-sm">
+                        <div class="text-3xl mb-3">🎯</div>
+                        <h3 class="font-semibold text-lg mb-2">Context-Aware</h3>
+                        <p class="text-sm opacity-80 leading-relaxed">AI understands your journey and creates relevant experiences</p>
+                    </div>
+                    <div class="bg-white bg-opacity-10 p-6 organic-radius backdrop-blur-sm">
+                        <div class="text-3xl mb-3">♾️</div>
+                        <h3 class="font-semibold text-lg mb-2">Infinite Exploration</h3>
+                        <p class="text-sm opacity-80 leading-relaxed">No dead ends, every click opens new possibilities</p>
+                    </div>
+                </div>
+                
+                <div class="mt-12 text-sm opacity-60">
+                    <p>🌟 Powered by advanced AI • Professional design • Seamless experience</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Enhanced Infinite AI Internet System
+        class InfiniteAIInternet {
+            constructor() {
+                this.history = [];
+                this.currentIndex = -1;
+                this.clickCount = 0;
+                this.contextCache = new Map();
+                
+                // Comprehensive business type mappings
+                this.businessTypes = {
+                    'tech': ['tech startup', 'software company', 'saas platform', 'ai company', 'cybersecurity firm', 'fintech startup', 'mobile app company'],
+                    'food': ['restaurant', 'cafe', 'bakery', 'food delivery', 'catering service', 'wine bar', 'food truck', 'pizzeria'],
+                    'creative': ['design agency', 'marketing firm', 'photography studio', 'video production', 'branding agency', 'advertising agency', 'digital studio'],
+                    'ecommerce': ['online store', 'marketplace', 'fashion retailer', 'electronics store', 'subscription box', 'handmade goods', 'vintage shop'],
+                    'education': ['online course', 'university', 'training center', 'coding bootcamp', 'language school', 'certification program', 'e-learning platform'],
+                    'finance': ['bank', 'investment firm', 'insurance company', 'fintech startup', 'accounting firm', 'financial advisor', 'mortgage broker'],
+                    'health': ['medical practice', 'fitness center', 'wellness spa', 'telemedicine', 'mental health', 'dental office', 'physical therapy'],
+                    'consulting': ['business consulting', 'hr consulting', 'management consulting', 'strategy firm', 'coaching', 'legal services', 'it consulting'],
+                    'nonprofit': ['charity organization', 'environmental group', 'education foundation', 'community center', 'animal rescue', 'food bank'],
+                    'professional': ['law firm', 'architecture firm', 'engineering company', 'real estate agency', 'property management', 'construction company']
+                };
+                
+                this.loadingMessages = [
+                    "Analyzing your interests...",
+                    "Crafting authentic content...",
+                    "Designing professional layout...",
+                    "Adding human touches...",
+                    "Finalizing experience..."
+                ];
+            }
+
+            analyzeContext(element) {
+                const text = element.textContent.toLowerCase();
+                const context = element.getAttribute('data-context') || '';
+                
+                // Enhanced context mapping with more sophisticated analysis
+                const contextMappings = {
+                    // Business operations
+                    'about': ['consulting firm', 'professional services', 'law firm'],
+                    'team': ['hr consulting', 'recruitment agency', 'consulting firm'],
+                    'careers': ['hr consulting', 'recruitment agency', 'job board'],
+                    
+                    // Technology & software
+                    'product': ['tech startup', 'software company', 'saas platform'],
+                    'demo': ['software company', 'tech startup', 'saas platform'],
+                    'api': ['tech startup', 'software company', 'developer tools'],
+                    'pricing': ['saas platform', 'software company', 'subscription service'],
+                    'features': ['saas platform', 'software company', 'tech startup'],
+                    'integration': ['tech startup', 'software company', 'api service'],
+                    'security': ['cybersecurity firm', 'tech startup', 'enterprise software'],
+                    'analytics': ['data company', 'saas platform', 'business intelligence'],
+                    
+                    // Sales & marketing
+                    'contact': ['consulting firm', 'professional services', 'business services'],
+                    'sales': ['sales consulting', 'crm company', 'business development'],
+                    'marketing': ['marketing agency', 'advertising firm', 'digital agency'],
+                    'campaign': ['marketing agency', 'advertising firm', 'pr agency'],
+                    
+                    // Food & hospitality
+                    'menu': ['restaurant', 'cafe', 'food delivery'],
+                    'food': ['restaurant', 'catering', 'food service'],
+                    'dining': ['restaurant', 'fine dining', 'hospitality'],
+                    'chef': ['restaurant', 'catering', 'culinary school'],
+                    'reservation': ['restaurant', 'hotel', 'event venue'],
+                    'catering': ['catering service', 'restaurant', 'event planning'],
+                    
+                    // Creative & design
+                    'portfolio': ['design agency', 'creative studio', 'marketing firm'],
+                    'gallery': ['photography studio', 'art gallery', 'creative agency'],
+                    'branding': ['branding agency', 'design studio', 'marketing firm'],
+                    'creative': ['creative agency', 'design studio', 'advertising firm'],
+                    'design': ['design agency', 'creative studio', 'branding agency'],
+                    
+                    // Content & media
+                    'blog': ['media company', 'content agency', 'publishing'],
+                    'news': ['news outlet', 'media company', 'journalism'],
+                    'content': ['content agency', 'marketing firm', 'media company'],
+                    
+                    // E-commerce & retail
+                    'shop': ['e-commerce', 'retail store', 'online marketplace'],
+                    'store': ['retail store', 'e-commerce', 'shopping'],
+                    'cart': ['e-commerce', 'online store', 'retail'],
+                    'product': ['e-commerce', 'retail store', 'manufacturer'],
+                    'catalog': ['e-commerce', 'retail store', 'wholesale'],
+                    
+                    // Education & learning
+                    'learn': ['education platform', 'online courses', 'training center'],
+                    'course': ['education platform', 'online learning', 'university'],
+                    'training': ['training center', 'corporate training', 'education platform'],
+                    'certification': ['certification program', 'training center', 'professional development'],
+                    'student': ['university', 'education platform', 'school'],
+                    
+                    // Support & service
+                    'support': ['tech support', 'customer service', 'help desk'],
+                    'help': ['support center', 'customer service', 'tech support'],
+                    'service': ['professional services', 'consulting firm', 'service business'],
+                    
+                    // Technology features
+                    'login': ['saas platform', 'software company', 'web app'],
+                    'signup': ['saas platform', 'software company', 'membership site'],
+                    'dashboard': ['saas platform', 'analytics company', 'business software'],
+                    
+                    // Finance & business
+                    'finance': ['financial services', 'investment firm', 'fintech'],
+                    'investment': ['investment firm', 'financial advisor', 'wealth management'],
+                    'banking': ['bank', 'fintech startup', 'financial services'],
+                    'insurance': ['insurance company', 'financial services', 'risk management'],
+                    
+                    // Health & wellness
+                    'health': ['medical practice', 'healthcare', 'wellness'],
+                    'fitness': ['fitness center', 'gym', 'wellness'],
+                    'wellness': ['wellness spa', 'health center', 'mental health'],
+                    'medical': ['medical practice', 'healthcare', 'telemedicine'],
+                    
+                    // Booking & scheduling
+                    'booking': ['service business', 'appointment booking', 'reservation system'],
+                    'schedule': ['scheduling service', 'appointment booking', 'calendar app'],
+                    'appointment': ['medical practice', 'service business', 'consulting firm'],
+                    
+                    // Real estate & property
+                    'property': ['real estate agency', 'property management', 'real estate investment'],
+                    'real estate': ['real estate agency', 'property development', 'real estate investment'],
+                    'homes': ['real estate agency', 'property management', 'home builder'],
+                    
+                    // Legal & professional
+                    'legal': ['law firm', 'legal services', 'compliance consulting'],
+                    'law': ['law firm', 'legal services', 'legal consulting'],
+                    'compliance': ['compliance consulting', 'legal services', 'regulatory consulting']
+                };
+
+                // Find the best matching context
+                for (const [key, businesses] of Object.entries(contextMappings)) {
+                    if (text.includes(key) || context.includes(key)) {
+                        return businesses[Math.floor(Math.random() * businesses.length)];
+                    }
+                }
+
+                // Advanced fallback based on element characteristics
+                const elementClass = element.className || '';
+                const parentElement = element.parentElement;
+                const parentText = parentElement ? parentElement.textContent.toLowerCase() : '';
+                
+                // Context from surrounding elements
+                if (parentText.includes('tech') || parentText.includes('software')) {
+                    return this.businessTypes.tech[Math.floor(Math.random() * this.businessTypes.tech.length)];
+                }
+                if (parentText.includes('food') || parentText.includes('restaurant')) {
+                    return this.businessTypes.food[Math.floor(Math.random() * this.businessTypes.food.length)];
+                }
+                
+                // Random but weighted selection
+                const categories = Object.values(this.businessTypes);
+                const randomCategory = categories[Math.floor(Math.random() * categories.length)];
+                return randomCategory[Math.floor(Math.random() * randomCategory.length)];
+            }
+
+            generateBusinessName(type) {
+                const prefixes = ['Modern', 'Prime', 'Elite', 'Smart', 'Pro', 'Next', 'Global', 'Advanced', 'Creative', 'Strategic', 'Digital', 'Innovative'];
+                const suffixes = ['Solutions', 'Systems', 'Labs', 'Works', 'Group', 'Hub', 'Studio', 'Co', 'Partners', 'Enterprises', 'Collective', 'Network'];
+                
+                const typeWords = {
+                    'tech startup': ['Tech', 'Code', 'Data', 'Cloud', 'AI', 'Byte', 'Logic', 'Pixel'],
+                    'software company': ['Soft', 'Tech', 'Code', 'Data', 'Logic', 'System', 'Binary', 'Core'],
+                    'saas platform': ['Cloud', 'Flow', 'Stream', 'Connect', 'Sync', 'Link', 'Bridge', 'Fusion'],
+                    'restaurant': ['Bistro', 'Kitchen', 'Table', 'Plate', 'Fork', 'Flavor', 'Taste', 'Spice'],
+                    'design agency': ['Design', 'Creative', 'Art', 'Visual', 'Brand', 'Style', 'Form', 'Canvas'],
+                    'e-commerce': ['Shop', 'Store', 'Market', 'Trade', 'Commerce', 'Retail', 'Bazaar', 'Plaza'],
+                    'consulting': ['Consult', 'Strategy', 'Business', 'Growth', 'Success', 'Vision', 'Impact', 'Transform'],
+                    'education platform': ['Learn', 'Teach', 'Knowledge', 'Skill', 'Academy', 'Institute', 'Scholar', 'Wisdom'],
+                    'medical practice': ['Health', 'Care', 'Med', 'Wellness', 'Vital', 'Life', 'Heal', 'Recovery'],
+                    'law firm': ['Legal', 'Law', 'Justice', 'Rights', 'Counsel', 'Attorney', 'Advocate', 'Shield']
+                };
+
+                const words = typeWords[type] || ['Business', 'Service', 'Company', 'Professional', 'Expert'];
+                const prefix = prefixes[Math.floor(Math.random() * prefixes.length)];
+                const word = words[Math.floor(Math.random() * words.length)];
+                const suffix = suffixes[Math.floor(Math.random() * suffixes.length)];
+
+                return `${prefix}${word} ${suffix}`;
+            }
+
+            generateWebsite(businessType) {
+                const businessName = this.generateBusinessName(businessType);
+                
+                // Comprehensive template mapping
+                const templates = {
+                    // Technology
+                    'tech startup': () => this.generateTechStartup(businessName),
+                    'software company': () => this.generateSoftwareCompany(businessName),
+                    'saas platform': () => this.generateSaasWebsite(businessName),
+                    'ai company': () => this.generateAICompany(businessName),
+                    'cybersecurity firm': () => this.generateCybersecurity(businessName),
+                    'fintech startup': () => this.generateFintech(businessName),
+                    
+                    // Food & Hospitality
+                    'restaurant': () => this.generateRestaurant(businessName),
+                    'cafe': () => this.generateCafe(businessName),
+                    'bakery': () => this.generateBakery(businessName),
+                    'food delivery': () => this.generateFoodDelivery(businessName),
+                    'catering service': () => this.generateCatering(businessName),
+                    
+                    // Creative & Design
+                    'design agency': () => this.generateDesignAgency(businessName),
+                    'marketing firm': () => this.generateMarketingAgency(businessName),
+                    'photography studio': () => this.generatePhotography(businessName),
+                    'video production': () => this.generateVideoProduction(businessName),
+                    
+                    // E-commerce & Retail
+                    'e-commerce': () => this.generateEcommerce(businessName),
+                    'online store': () => this.generateEcommerce(businessName),
+                    'fashion retailer': () => this.generateFashion(businessName),
+                    'electronics store': () => this.generateElectronics(businessName),
+                    
+                    // Education
+                    'education platform': () => this.generateEducation(businessName),
+                    'online course': () => this.generateOnlineCourse(businessName),
+                    'university': () => this.generateUniversity(businessName),
+                    'coding bootcamp': () => this.generateBootcamp(businessName),
+                    
+                    // Professional Services
+                    'consulting firm': () => this.generateConsulting(businessName),
+                    'law firm': () => this.generateLawFirm(businessName),
+                    'accounting firm': () => this.generateAccounting(businessName),
+                    'real estate agency': () => this.generateRealEstate(businessName),
+                    
+                    // Health & Wellness
+                    'medical practice': () => this.generateMedical(businessName),
+                    'fitness center': () => this.generateFitness(businessName),
+                    'wellness spa': () => this.generateWellness(businessName),
+                    'dental office': () => this.generateDental(businessName),
+                    
+                    // Finance
+                    'bank': () => this.generateBank(businessName),
+                    'investment firm': () => this.generateInvestment(businessName),
+                    'insurance company': () => this.generateInsurance(businessName),
+                    
+                    // Non-profit
+                    'charity organization': () => this.generateCharity(businessName),
+                    'environmental group': () => this.generateEnvironmental(businessName)
+                };
+
+                const template = templates[businessType];
+                return template ? template() : this.generateGenericBusiness(businessName, businessType);
+            }
+
+            getBackgroundClass(businessType) {
+                const mappings = {
+                    // Technology
+                    'tech startup': 'gradient-tech',
+                    'software company': 'gradient-tech', 
+                    'saas platform': 'gradient-tech',
+                    'ai company': 'gradient-tech',
+                    'cybersecurity firm': 'gradient-tech',
+                    'fintech startup': 'gradient-finance',
+                    
+                    // Food
+                    'restaurant': 'gradient-food',
+                    'cafe': 'gradient-food',
+                    'bakery': 'gradient-food',
+                    'food delivery': 'gradient-food',
+                    'catering service': 'gradient-food',
+                    
+                    // Creative
+                    'design agency': 'gradient-creative',
+                    'marketing firm': 'gradient-creative',
+                    'photography studio': 'gradient-creative',
+                    'video production': 'gradient-creative',
+                    
+                    // E-commerce
+                    'e-commerce': 'gradient-ecommerce',
+                    'online store': 'gradient-ecommerce',
+                    'fashion retailer': 'gradient-ecommerce',
+                    'electronics store': 'gradient-ecommerce',
+                    
+                    // Education
+                    'education platform': 'gradient-education',
+                    'online course': 'gradient-education',
+                    'university': 'gradient-education',
+                    'coding bootcamp': 'gradient-education',
+                    
+                    // Professional
+                    'consulting firm': 'gradient-consulting',
+                    'law firm': 'gradient-consulting',
+                    'accounting firm': 'gradient-finance',
+                    'real estate agency': 'gradient-consulting',
+                    
+                    // Health
+                    'medical practice': 'gradient-health',
+                    'fitness center': 'gradient-health',
+                    'wellness spa': 'gradient-health',
+                    'dental office': 'gradient-health',
+                    
+                    // Finance
+                    'bank': 'gradient-finance',
+                    'investment firm': 'gradient-finance',
+                    'insurance company': 'gradient-finance'
+                };
+                return mappings[businessType] || 'gradient-sage';
+            }
+
+            // Core website generators with enhanced professional designs
+            generateTechStartup(name) {
+                return `
+                    <div class="gradient-tech min-h-screen">
+                        <nav class="bg-white natural-shadow sticky top-0 z-50">
+                            <div class="max-w-7xl mx-auto px-4">
+                                <div class="flex justify-between items-center py-4">
+                                    <div onclick="generateSite(this, 'company overview')" class="clickable-element text-2xl font-bold text-blue-600 cursor-pointer font-display">${name}</div>
+                                    <div class="hidden md:flex space-x-8">
+                                        <a onclick="generateSite(this, 'product features')" class="clickable-element text-gray-700 hover:text-blue-600 cursor-pointer font-medium transition-colors">Products</a>
+                                        <a onclick="generateSite(this, 'enterprise solutions')" class="clickable-element text-gray-700 hover:text-blue-600 cursor-pointer font-medium transition-colors">Solutions</a>
+                                        <a onclick="generateSite(this, 'pricing plans')" class="clickable-element text-gray-700 hover:text-blue-600 cursor-pointer font-medium transition-colors">Pricing</a>
+                                        <a onclick="generateSite(this, 'company story')" class="clickable-element text-gray-700 hover:text-blue-600 cursor-pointer font-medium transition-colors">About</a>
+                                        <a onclick="generateSite(this, 'contact sales')" class="clickable-element bg-blue-600 text-white px-6 py-2 rounded-lg cursor-pointer gentle-hover font-medium">Get Started</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </nav>
+                        
+                        <div class="max-w-7xl mx-auto px-4 py-20">
+                            <div class="text-center text-white mb-20">
+                                <h1 class="text-6xl font-bold mb-6 font-display">Revolutionary AI Technology</h1>
+                                <p class="text-xl mb-10 text-gray-200 max-w-3xl mx-auto leading-relaxed">Transform your business operations with cutting-edge artificial intelligence solutions designed for the modern enterprise</p>
+                                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                                    <button onclick="generateSite(this, 'start free trial')" class="clickable-element bg-white text-blue-600 px-8 py-4 rounded-lg font-semibold hover:bg-gray-100 gentle-hover natural-shadow">Start Free Trial</button>
+                                    <button onclick="generateSite(this, 'product demo')" class="clickable-element border-2 border-white text-white px-8 py-4 rounded-lg font-semibold hover:bg-white hover:text-blue-600 gentle-hover">Watch Demo</button>
+                                </div>
+                                <p class="text-sm text-gray-300 mt-4">No credit card required • 14-day free trial</p>
+                            </div>
+                            
+                            <div class="grid md:grid-cols-3 gap-8 mb-20">
+                                <div onclick="generateSite(this, 'ai analytics platform')" class="clickable-element bg-white bg-opacity-10 p-8 rounded-lg cursor-pointer hover:bg-opacity-20 gentle-hover backdrop-blur-sm">
+                                    <div class="text-4xl mb-4">📊</div>
+                                    <h3 class="text-xl font-semibold text-white mb-4">AI Analytics</h3>
+                                    <p class="text-gray-200 leading-relaxed">Advanced data insights powered by machine learning algorithms that adapt to your business patterns</p>
+                                </div>
+                                <div onclick="generateSite(this, 'automation tools')" class="clickable-element bg-white bg-opacity-10 p-8 rounded-lg cursor-pointer hover:bg-opacity-20 gentle-hover backdrop-blur-sm">
+                                    <div class="text-4xl mb-4">⚡</div>
+                                    <h3 class="text-xl font-semibold text-white mb-4">Smart Automation</h3>
+                                    <p class="text-gray-200 leading-relaxed">Streamline complex workflows with intelligent automation that learns and improves over time</p>
+                                </div>
+                                <div onclick="generateSite(this, 'api integration')" class="clickable-element bg-white bg-opacity-10 p-8 rounded-lg cursor-pointer hover:bg-opacity-20 gentle-hover backdrop-blur-sm">
+                                    <div class="text-4xl mb-4">🔗</div>
+                                    <h3 class="text-xl font-semibold text-white mb-4">API Integration</h3>
+                                    <p class="text-gray-200 leading-relaxed">Seamless integration with existing systems through our comprehensive API ecosystem</p>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-white bg-opacity-10 p-8 rounded-lg backdrop-blur-sm">
+                                <h2 class="text-3xl font-bold text-white mb-8 text-center font-display">Trusted by Industry Leaders</h2>
+                                <div class="grid md:grid-cols-2 gap-8">
+                                    <div onclick="generateSite(this, 'customer success story')" class="clickable-element p-6 bg-white bg-opacity-10 rounded-lg cursor-pointer hover:bg-opacity-20 gentle-hover">
+                                        <div class="flex items-center mb-4">
+                                            <div class="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center text-white font-bold mr-4">F</div>
+                                            <div>
+                                                <h4 class="font-semibold text-white">Fortune 500 Technology</h4>
+                                                <p class="text-gray-300 text-sm">Enterprise Software</p>
+                                            </div>
+                                        </div>
+                                        <p class="text-gray-200 italic">"Increased operational efficiency by 45% in the first quarter"</p>
+                                    </div>
+                                    <div onclick="generateSite(this, 'case study details')" class="clickable-element p-6 bg-white bg-opacity-10 rounded-lg cursor-pointer hover:bg-opacity-20 gentle-hover">
+                                        <div class="flex items-center mb-4">
+                                            <div class="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center text-white font-bold mr-4">S</div>
+                                            <div>
+                                                <h4 class="font-semibold text-white">Scale-up Success</h4>
+                                                <p class="text-gray-300 text-sm">Fintech Startup</p>
+                                            </div>
+                                        </div>
+                                        <p class="text-gray-200 italic">"Scaled from 10K to 1M users with seamless AI integration"</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            generateSoftwareCompany(name) {
+                return `
+                    <div class="gradient-tech min-h-screen">
+                        <header class="bg-white natural-shadow">
+                            <div class="max-w-7xl mx-auto px-4 py-4">
+                                <div class="flex justify-between items-center">
+                                    <div onclick="generateSite(this, 'company about')" class="clickable-element text-2xl font-bold text-blue-600 cursor-pointer font-display">${name}</div>
+                                    <nav class="flex space-x-8">
+                                        <a onclick="generateSite(this, 'software products')" class="clickable-element text-gray-700 hover:text-blue-600 cursor-pointer font-medium transition-colors">Software</a>
+                                        <a onclick="generateSite(this, 'developer resources')" class="clickable-element text-gray-700 hover:text-blue-600 cursor-pointer font-medium transition-colors">Developers</a>
+                                        <a onclick="generateSite(this, 'customer support')" class="clickable-element text-gray-700 hover:text-blue-600 cursor-pointer font-medium transition-colors">Support</a>
+                                        <a onclick="generateSite(this, 'enterprise sales')" class="clickable-element bg-blue-600 text-white px-6 py-2 rounded-lg cursor-pointer gentle-hover font-medium">Enterprise</a>
+                                    </nav>
+                                </div>
+                            </div>
+                        </header>
+                        
+                        <main class="max-w-7xl mx-auto px-4 py-20">
+                            <div class="text-center text-white mb-20">
+                                <h1 class="text-6xl font-bold mb-6 font-display">Enterprise Software Excellence</h1>
+                                <p class="text-xl text-gray-200 mb-10 max-w-3xl mx-auto leading-relaxed">Scalable, secure, and intelligent software solutions that power the world's most innovative companies</p>
+                                <button onclick="generateSite(this, 'request demo')" class="clickable-element bg-white text-blue-600 px-10 py-4 rounded-lg text-lg font-semibold hover:bg-gray-100 gentle-hover natural-shadow">Request Demo</button>
+                            </div>
+                            
+                            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-20">
+                                <div onclick="generateSite(this, 'crm software suite')" class="clickable-element bg-white bg-opacity-10 p-6 rounded-lg cursor-pointer hover:bg-opacity-20 gentle-hover backdrop-blur-sm">
+                                    <div class="text-4xl mb-4">📊</div>
+                                    <h3 class="text-lg font-semibold text-white mb-3">CRM Platform</h3>
+                                    <p class="text-gray-200 text-sm leading-relaxed">Complete customer relationship management solution</p>
+                                </div>
+                                <div onclick="generateSite(this, 'project management tools')" class="clickable-element bg-white bg-opacity-10 p-6 rounded-lg cursor-pointer hover:bg-opacity-20 gentle-hover backdrop-blur-sm">
+                                    <div class="text-4xl mb-4">🚀</div>
+                                    <h3 class="text-lg font-semibold text-white mb-3">Project Management</h3>
+                                    <p class="text-gray-200 text-sm leading-relaxed">Advanced project coordination and team collaboration</p>
+                                </div>
+                                <div onclick="generateSite(this, 'business analytics')" class="clickable-element bg-white bg-opacity-10 p-6 rounded-lg cursor-pointer hover:bg-opacity-20 gentle-hover backdrop-blur-sm">
+                                    <div class="text-4xl mb-4">📈</div>
+                                    <h3 class="text-lg font-semibold text-white mb-3">Analytics Suite</h3>
+                                    <p class="text-gray-200 text-sm leading-relaxed">Business intelligence and data visualization tools</p>
+                                </div>
+                                <div onclick="generateSite(this, 'enterprise security')" class="clickable-element bg-white bg-opacity-10 p-6 rounded-lg cursor-pointer hover:bg-opacity-20 gentle-hover backdrop-blur-sm">
+                                    <div class="text-4xl mb-4">🔒</div>
+                                    <h3 class="text-lg font-semibold text-white mb-3">Security Platform</h3>
+                                    <p class="text-gray-200 text-sm leading-relaxed">Enterprise-grade security and compliance</p>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-white bg-opacity-10 p-8 rounded-lg backdrop-blur-sm">
+                                <h2 class="text-3xl font-bold text-white mb-8 text-center font-display">Why Choose ${name}?</h2>
+                                <div class="grid md:grid-cols-3 gap-8">
+                                    <div onclick="generateSite(this, 'scalability features')" class="clickable-element text-center cursor-pointer hover:bg-white hover:bg-opacity-10 p-4 rounded-lg gentle-hover">
+                                        <div class="text-3xl mb-4">⚡</div>
+                                        <h3 class="text-lg font-semibold text-white mb-2">Scalable Architecture</h3>
+                                        <p class="text-gray-200 text-sm">Built to grow with your business needs</p>
+                                    </div>
+                                    <div onclick="generateSite(this, 'security compliance')" class="clickable-element text-center cursor-pointer hover:bg-white hover:bg-opacity-10 p-4 rounded-lg gentle-hover">
+                                        <div class="text-3xl mb-4">🛡️</div>
+                                        <h3 class="text-lg font-semibold text-white mb-2">Enterprise Security</h3>
+                                        <p class="text-gray-200 text-sm">SOC 2 compliant with bank-level security</p>
+                                    </div>
+                                    <div onclick="generateSite(this, '24x7 support')" class="clickable-element text-center cursor-pointer hover:bg-white hover:bg-opacity-10 p-4 rounded-lg gentle-hover">
+                                        <div class="text-3xl mb-4">🎯</div>
+                                        <h3 class="text-lg font-semibold text-white mb-2">24/7 Support</h3>
+                                        <p class="text-gray-200 text-sm">World-class customer success team</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </main>
+                    </div>
+                `;
+            }
+
+            generateSaasWebsite(name) {
+                return `
+                    <div class="gradient-tech min-h-screen">
+                        <nav class="bg-white natural-shadow sticky top-0 z-50">
+                            <div class="max-w-7xl mx-auto px-4">
+                                <div class="flex justify-between items-center py-4">
+                                    <div onclick="generateSite(this, 'saas platform overview')" class="clickable-element text-2xl font-bold text-blue-600 cursor-pointer font-display">🚀 ${name}</div>
+                                    <div class="hidden md:flex space-x-8">
+                                        <a onclick="generateSite(this, 'platform features')" class="clickable-element text-gray-700 hover:text-blue-600 cursor-pointer font-medium transition-colors">Features</a>
+                                        <a onclick="generateSite(this, 'pricing tiers')" class="clickable-element text-gray-700 hover:text-blue-600 cursor-pointer font-medium transition-colors">Pricing</a>
+                                        <a onclick="generateSite(this, 'api documentation')" class="clickable-element text-gray-700 hover:text-blue-600 cursor-pointer font-medium transition-colors">API</a>
+                                        <a onclick="generateSite(this, 'customer testimonials')" class="clickable-element text-gray-700 hover:text-blue-600 cursor-pointer font-medium transition-colors">Customers</a>
+                                        <a onclick="generateSite(this, 'free trial signup')" class="clickable-element bg-blue-600 text-white px-6 py-2 rounded-lg cursor-pointer gentle-hover font-medium">Start Free Trial</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </nav>
+                        
+                        <div class="max-w-7xl mx-auto px-4 py-20">
+                            <div class="text-center text-white mb-24">
+                                <h1 class="text-7xl font-bold mb-8 font-display">Scale Your Business with Confidence</h1>
+                                <p class="text-2xl mb-12 text-gray-200 max-w-4xl mx-auto leading-relaxed">The all-in-one platform that grows with your team, streamlines your workflow, and accelerates your success</p>
+                                <div class="flex flex-col sm:flex-row gap-6 justify-center mb-8">
+                                    <button onclick="generateSite(this, '14 day free trial')" class="clickable-element bg-white text-blue-600 px-10 py-4 rounded-lg text-lg font-semibold hover:bg-gray-100 gentle-hover natural-shadow">Start Free Trial</button>
+                                    <button onclick="generateSite(this, 'product demo')" class="clickable-element border-2 border-white text-white px-10 py-4 rounded-lg text-lg font-semibold hover:bg-white hover:text-blue-600 gentle-hover">Request Demo</button>
+                                </div>
+                                <p class="text-sm text-gray-300">No credit card required • 14-day free trial • Cancel anytime</p>
+                            </div>
+                            
+                            <div class="grid md:grid-cols-3 gap-10 mb-24">
+                                <div onclick="generateSite(this, 'analytics dashboard features')" class="clickable-element bg-white bg-opacity-10 p-10 rounded-lg cursor-pointer hover:bg-opacity-20 gentle-hover backdrop-blur-sm">
+                                    <div class="text-5xl mb-6">📊</div>
+                                    <h3 class="text-2xl font-semibold text-white mb-4">Advanced Analytics</h3>
+                                    <p class="text-gray-200 leading-relaxed mb-4">Comprehensive analytics dashboard with real-time insights, custom reports, and predictive analytics powered by machine learning</p>
+                                    <div class="text-blue-300 font-medium">Learn more →</div>
+                                </div>
+                                <div onclick="generateSite(this, 'api management tools')" class="clickable-element bg-white bg-opacity-10 p-10 rounded-lg cursor-pointer hover:bg-opacity-20 gentle-hover backdrop-blur-sm">
+                                    <div class="text-5xl mb-6">🔗</div>
+                                    <h3 class="text-2xl font-semibold text-white mb-4">API Management</h3>
+                                    <p class="text-gray-200 leading-relaxed mb-4">Complete API lifecycle management with security, monitoring, and developer portal for seamless integrations</p>
+                                    <div class="text-blue-300 font-medium">Learn more →</div>
+                                </div>
+                                <div onclick="generateSite(this, 'team collaboration suite')" class="clickable-element bg-white bg-opacity-10 p-10 rounded-lg cursor-pointer hover:bg-opacity-20 gentle-hover backdrop-blur-sm">
+                                    <div class="text-5xl mb-6">👥</div>
+                                    <h3 class="text-2xl font-semibold text-white mb-4">Team Collaboration</h3>
+                                    <p class="text-gray-200 leading-relaxed mb-4">Advanced collaboration tools with real-time editing, project management, and communication features</p>
+                                    <div class="text-blue-300 font-medium">Learn more →</div>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-white bg-opacity-10 p-10 rounded-lg backdrop-blur-sm">
+                                <h2 class="text-4xl font-bold text-white mb-10 text-center font-display">Simple, Transparent Pricing</h2>
+                                <div class="grid md:grid-cols-3 gap-8">
+                                    <div onclick="generateSite(this, 'starter plan details')" class="clickable-element bg-white bg-opacity-10 p-8 rounded-lg cursor-pointer hover:bg-opacity-20 gentle-hover">
+                                        <h3 class="text-xl font-semibold text-white mb-4">Starter</h3>
+                                        <div class="text-4xl font-bold text-white mb-6">$29<span class="text-xl text-gray-300">/month</span></div>
+                                        <ul class="text-gray-200 text-sm space-y-3 mb-6">
+                                            <li>✓ Up to 5 team members</li>
+                                            <li>✓ Basic analytics</li>
+                                            <li>✓ Standard integrations</li>
+                                            <li>✓ Email support</li>
+                                        </ul>
+                                        <p class="text-gray-300 text-sm">Perfect for small teams getting started</p>
+                                    </div>
+                                    <div onclick="generateSite(this, 'professional plan details')" class="clickable-element bg-white bg-opacity-20 p-8 rounded-lg cursor-pointer hover:bg-opacity-30 gentle-hover border-2 border-blue-400 relative">
+                                        <div class="absolute -top-3 left-1/2 transform -translate-x-1/2">
+                                            <span class="bg-blue-500 text-white px-4 py-1 rounded-full text-sm font-medium">Most Popular</span>
+                                        </div>
+                                        <h3 class="text-xl font-semibold text-white mb-4">Professional</h3>
+                                        <div class="text-4xl font-bold text-white mb-6">$99<span class="text-xl text-gray-300">/month</span></div>
+                                        <ul class="text-gray-200 text-sm space-y-3 mb-6">
+                                            <li>✓ Up to 25 team members</li>
+                                            <li>✓ Advanced analytics</li>
+                                            <li>✓ Premium integrations</li>
+                                            <li>✓ Priority support</li>
+                                            <li>✓ Custom workflows</li>
+                                        </ul>
+                                        <p class="text-gray-300 text-sm">Advanced features for growing businesses</p>
+                                    </div>
+                                    <div onclick="generateSite(this, 'enterprise plan details')" class="clickable-element bg-white bg-opacity-10 p-8 rounded-lg cursor-pointer hover:bg-opacity-20 gentle-hover">
+                                        <h3 class="text-xl font-semibold text-white mb-4">Enterprise</h3>
+                                        <div class="text-4xl font-bold text-white mb-6">Custom</div>
+                                        <ul class="text-gray-200 text-sm space-y-3 mb-6">
+                                            <li>✓ Unlimited team members</li>
+                                            <li>✓ Custom analytics</li>
+                                            <li>✓ White-label options</li>
+                                            <li>✓ Dedicated support</li>
+                                            <li>✓ SLA guarantees</li>
+                                        </ul>
+                                        <p class="text-gray-300 text-sm">Tailored solutions for large organizations</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            generateRestaurant(name) {
+                return `
+                    <div class="gradient-food min-h-screen">
+                        <nav class="bg-white natural-shadow sticky top-0 z-50">
+                            <div class="max-w-6xl mx-auto px-4">
+                                <div class="flex justify-between items-center py-4">
+                                    <div onclick="generateSite(this, 'restaurant story')" class="clickable-element text-3xl font-bold text-orange-600 cursor-pointer font-display">${name}</div>
+                                    <div class="flex space-x-8">
+                                        <a onclick="generateSite(this, 'our menu')" class="clickable-element text-gray-700 hover:text-orange-600 cursor-pointer font-medium transition-colors">Menu</a>
+                                        <a onclick="generateSite(this, 'table reservation')" class="clickable-element text-gray-700 hover:text-orange-600 cursor-pointer font-medium transition-colors">Reservations</a>
+                                        <a onclick="generateSite(this, 'about chef')" class="clickable-element text-gray-700 hover:text-orange-600 cursor-pointer font-medium transition-colors">About</a>
+                                        <a onclick="generateSite(this, 'private events')" class="clickable-element text-gray-700 hover:text-orange-600 cursor-pointer font-medium transition-colors">Events</a>
+                                        <a onclick="generateSite(this, 'contact restaurant')" class="clickable-element bg-orange-600 text-white px-6 py-2 rounded-lg cursor-pointer gentle-hover font-medium">Reserve Now</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </nav>
+                        
+                        <div class="max-w-6xl mx-auto px-4 py-20">
+                            <div class="text-center text-white mb-20">
+                                <h1 class="text-6xl font-bold mb-8 font-display">Exceptional Culinary Experience</h1>
+                                <p class="text-2xl mb-10 max-w-3xl mx-auto leading-relaxed">Where fresh ingredients meet culinary artistry to create unforgettable dining moments</p>
+                                <button onclick="generateSite(this, 'book table online')" class="clickable-element bg-white text-orange-600 px-10 py-4 rounded-lg font-semibold hover:bg-gray-100 gentle-hover natural-shadow text-lg">Reserve Your Table</button>
+                            </div>
+                            
+                            <div class="grid md:grid-cols-3 gap-8 mb-20">
+                                <div onclick="generateSite(this, 'appetizers and starters')" class="clickable-element bg-white bg-opacity-95 p-8 rounded-lg cursor-pointer hover:bg-opacity-100 gentle-hover natural-shadow">
+                                    <div class="text-5xl mb-6">🥗</div>
+                                    <h3 class="text-2xl font-semibold text-gray-800 mb-4">Artisan Appetizers</h3>
+                                    <p class="text-gray-600 leading-relaxed mb-4">Fresh seasonal starters crafted to awaken your palate and begin your culinary journey</p>
+                                    <div class="text-orange-600 font-medium">View appetizer menu →</div>
+                                </div>
+                                <div onclick="generateSite(this, 'signature main courses')" class="clickable-element bg-white bg-opacity-95 p-8 rounded-lg cursor-pointer hover:bg-opacity-100 gentle-hover natural-shadow">
+                                    <div class="text-5xl mb-6">🥩</div>
+                                    <h3 class="text-2xl font-semibold text-gray-800 mb-4">Signature Dishes</h3>
+                                    <p class="text-gray-600 leading-relaxed mb-4">Chef's specialties featuring premium ingredients and innovative cooking techniques</p>
+                                    <div class="text-orange-600 font-medium">Explore main courses →</div>
+                                </div>
+                                <div onclick="generateSite(this, 'dessert selection')" class="clickable-element bg-white bg-opacity-95 p-8 rounded-lg cursor-pointer hover:bg-opacity-100 gentle-hover natural-shadow">
+                                    <div class="text-5xl mb-6">🍰</div>
+                                    <h3 class="text-2xl font-semibold text-gray-800 mb-4">Decadent Desserts</h3>
+                                    <p class="text-gray-600 leading-relaxed mb-4">House-made desserts that provide the perfect sweet conclusion to your meal</p>
+                                    <div class="text-orange-600 font-medium">See dessert menu →</div>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-white bg-opacity-95 p-10 rounded-lg natural-shadow">
+                                <h2 class="text-3xl font-bold text-gray-800 mb-8 text-center font-display">Special Experiences</h2>
+                                <div class="grid md:grid-cols-2 gap-8">
+                                    <div onclick="generateSite(this, 'wine tasting events')" class="clickable-element p-6 subtle-border rounded-lg cursor-pointer hover:bg-orange-50 gentle-hover">
+                                        <div class="flex items-center mb-4">
+                                            <div class="text-3xl mr-4">🍷</div>
+                                            <div>
+                                                <h3 class="text-xl font-semibold text-gray-800">Wine Tasting Evenings</h3>
+                                                <p class="text-orange-600 font-medium">Every Friday 7-9 PM</p>
+                                            </div>
+                                        </div>
+                                        <p class="text-gray-600 leading-relaxed">Curated wine selections paired with artisanal small plates, guided by our sommelier</p>
+                                    </div>
+                                    <div onclick="generateSite(this, 'private dining catering')" class="clickable-element p-6 subtle-border rounded-lg cursor-pointer hover:bg-orange-50 gentle-hover">
+                                        <div class="flex items-center mb-4">
+                                            <div class="text-3xl mr-4">🎉</div>
+                                            <div>
+                                                <h3 class="text-xl font-semibold text-gray-800">Private Events</h3>
+                                                <p class="text-orange-600 font-medium">Customizable experiences</p>
+                                            </div>
+                                        </div>
+                                        <p class="text-gray-600 leading-relaxed">Intimate private dining and catering services for special celebrations and corporate events</p>
+                                    </div>
+                                    <div onclick="generateSite(this, 'chef table experience')" class="clickable-element p-6 subtle-border rounded-lg cursor-pointer hover:bg-orange-50 gentle-hover">
+                                        <div class="flex items-center mb-4">
+                                            <div class="text-3xl mr-4">👨‍🍳</div>
+                                            <div>
+                                                <h3 class="text-xl font-semibold text-gray-800">Chef's Table</h3>
+                                                <p class="text-orange-600 font-medium">Exclusive 8-course tasting</p>
+                                            </div>
+                                        </div>
+                                        <p class="text-gray-600 leading-relaxed">An intimate dining experience with front-row seats to our culinary artistry</p>
+                                    </div>
+                                    <div onclick="generateSite(this, 'cooking classes')" class="clickable-element p-6 subtle-border rounded-lg cursor-pointer hover:bg-orange-50 gentle-hover">
+                                        <div class="flex items-center mb-4">
+                                            <div class="text-3xl mr-4">📚</div>
+                                            <div>
+                                                <h3 class="text-xl font-semibold text-gray-800">Culinary Classes</h3>
+                                                <p class="text-orange-600 font-medium">Weekend workshops</p>
+                                            </div>
+                                        </div>
+                                        <p class="text-gray-600 leading-relaxed">Learn professional techniques and recipes in our hands-on cooking workshops</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            generateDesignAgency(name) {
+                return `
+                    <div class="gradient-creative min-h-screen">
+                        <header class="bg-white bg-opacity-95 backdrop-blur-sm natural-shadow sticky top-0 z-50">
+                            <div class="max-w-7xl mx-auto px-4 py-4">
+                                <div class="flex justify-between items-center">
+                                    <div onclick="generateSite(this, 'agency story')" class="clickable-element text-3xl font-bold text-purple-600 cursor-pointer font-display">${name}</div>
+                                    <nav class="flex space-x-8">
+                                        <a onclick="generateSite(this, 'design portfolio')" class="clickable-element text-gray-700 hover:text-purple-600 cursor-pointer font-medium transition-colors">Portfolio</a>
+                                        <a onclick="generateSite(this, 'design services')" class="clickable-element text-gray-700 hover:text-purple-600 cursor-pointer font-medium transition-colors">Services</a>
+                                        <a onclick="generateSite(this, 'creative process')" class="clickable-element text-gray-700 hover:text-purple-600 cursor-pointer font-medium transition-colors">Process</a>
+                                        <a onclick="generateSite(this, 'design team')" class="clickable-element text-gray-700 hover:text-purple-600 cursor-pointer font-medium transition-colors">Team</a>
+                                        <a onclick="generateSite(this, 'start creative project')" class="clickable-element bg-purple-600 text-white px-6 py-2 rounded-lg cursor-pointer gentle-hover font-medium">Start Project</a>
+                                    </nav>
+                                </div>
+                            </div>
+                        </header>
+                        
+                        <main class="max-w-7xl mx-auto px-4 py-24">
+                            <div class="text-center text-white mb-24">
+                                <h1 class="text-7xl font-bold mb-8 font-display">Creative Excellence Redefined</h1>
+                                <p class="text-2xl mb-12 max-w-4xl mx-auto leading-relaxed">We transform your vision into compelling visual narratives that resonate with your audience and drive meaningful engagement</p>
+                                <button onclick="generateSite(this, 'view creative work')" class="clickable-element bg-white text-purple-600 px-10 py-4 rounded-lg text-lg font-semibold hover:bg-gray-100 gentle-hover natural-shadow">View Our Work</button>
+                            </div>
+                            
+                            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-24">
+                                <div onclick="generateSite(this, 'brand identity design')" class="clickable-element bg-white bg-opacity-10 p-8 rounded-lg cursor-pointer hover:bg-opacity-20 gentle-hover backdrop-blur-sm">
+                                    <div class="text-5xl mb-6">🎨</div>
+                                    <h3 class="text-xl font-semibold text-white mb-4">Brand Identity</h3>
+                                    <p class="text-gray-200 text-sm leading-relaxed">Complete brand identity systems that capture your essence and differentiate you in the market</p>
+                                </div>
+                                <div onclick="generateSite(this, 'web design services')" class="clickable-element bg-white bg-opacity-10 p-8 rounded-lg cursor-pointer hover:bg-opacity-20 gentle-hover backdrop-blur-sm">
+                                    <div class="text-5xl mb-6">💻</div>
+                                    <h3 class="text-xl font-semibold text-white mb-4">Web Design</h3>
+                                    <p class="text-gray-200 text-sm leading-relaxed">Modern, responsive websites that combine stunning aesthetics with exceptional user experience</p>
+                                </div>
+                                <div onclick="generateSite(this, 'print design solutions')" class="clickable-element bg-white bg-opacity-10 p-8 rounded-lg cursor-pointer hover:bg-opacity-20 gentle-hover backdrop-blur-sm">
+                                    <div class="text-5xl mb-6">📄</div>
+                                    <h3 class="text-xl font-semibold text-white mb-4">Print Design</h3>
+                                    <p class="text-gray-200 text-sm leading-relaxed">Beautiful printed materials that make lasting impressions in the physical world</p>
+                                </div>
+                                <div onclick="generateSite(this, 'ui ux design expertise')" class="clickable-element bg-white bg-opacity-10 p-8 rounded-lg cursor-pointer hover:bg-opacity-20 gentle-hover backdrop-blur-sm">
+                                    <div class="text-5xl mb-6">📱</div>
+                                    <h3 class="text-xl font-semibold text-white mb-4">UI/UX Design</h3>
+                                    <p class="text-gray-200 text-sm leading-relaxed">User-centered design solutions that create intuitive and delightful digital experiences</p>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-white bg-opacity-10 p-10 rounded-lg backdrop-blur-sm">
+                                <h2 class="text-4xl font-bold text-white mb-10 text-center font-display">Featured Projects</h2>
+                                <div class="grid md:grid-cols-3 gap-8">
+                                    <div onclick="generateSite(this, 'tech startup rebrand case study')" class="clickable-element bg-white bg-opacity-10 p-6 rounded-lg cursor-pointer hover:bg-opacity-20 gentle-hover">
+                                        <div class="h-48 bg-gradient-to-br from-pink-400 via-purple-500 to-indigo-600 rounded-lg mb-6 flex items-center justify-center">
+                                            <div class="text-white text-2xl font-bold">Brand Redesign</div>
+                                        </div>
+                                        <h3 class="text-xl font-semibold text-white mb-2">TechFlow Startup</h3>
+                                        <p class="text-gray-200 text-sm mb-4">Complete brand identity transformation that increased brand recognition by 300%</p>
+                                        <div class="text-purple-300 font-medium">View case study →</div>
+                                    </div>
+                                    <div onclick="generateSite(this, 'ecommerce website showcase')" class="clickable-element bg-white bg-opacity-10 p-6 rounded-lg cursor-pointer hover:bg-opacity-20 gentle-hover">
+                                        <div class="h-48 bg-gradient-to-br from-blue-400 via-teal-500 to-green-600 rounded-lg mb-6 flex items-center justify-center">
+                                            <div class="text-white text-2xl font-bold">E-commerce</div>
+                                        </div>
+                                        <h3 class="text-xl font-semibold text-white mb-2">Luxury Fashion Retailer</h3>
+                                        <p class="text-gray-200 text-sm mb-4">Premium e-commerce experience that boosted online sales by 250%</p>
+                                        <div class="text-purple-300 font-medium">View project →</div>
+                                    </div>
+                                    <div onclick="generateSite(this, 'mobile app design portfolio')" class="clickable-element bg-white bg-opacity-10 p-6 rounded-lg cursor-pointer hover:bg-opacity-20 gentle-hover">
+                                        <div class="h-48 bg-gradient-to-br from-orange-400 via-red-500 to-pink-600 rounded-lg mb-6 flex items-center justify-center">
+                                            <div class="text-white text-2xl font-bold">Mobile App</div>
+                                        </div>
+                                        <h3 class="text-xl font-semibold text-white mb-2">Fitness Tracking App</h3>
+                                        <p class="text-gray-200 text-sm mb-4">Intuitive mobile experience with 4.9-star rating and 1M+ downloads</p>
+                                        <div class="text-purple-300 font-medium">View design →</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </main>
+                    </div>
+                `;
+            }
+
+            generateEcommerce(name) {
+                return `
+                    <div class="gradient-ecommerce min-h-screen">
+                        <header class="bg-white natural-shadow sticky top-0 z-50">
+                            <div class="max-w-7xl mx-auto px-4 py-4">
+                                <div class="flex justify-between items-center">
+                                    <div onclick="generateSite(this, 'store homepage')" class="clickable-element text-2xl font-bold text-green-600 cursor-pointer font-display">${name}</div>
+                                    <nav class="flex space-x-8">
+                                        <a onclick="generateSite(this, 'all products catalog')" class="clickable-element text-gray-700 hover:text-green-600 cursor-pointer font-medium transition-colors">Shop</a>
+                                        <a onclick="generateSite(this, 'new arrivals collection')" class="clickable-element text-gray-700 hover:text-green-600 cursor-pointer font-medium transition-colors">New</a>
+                                        <a onclick="generateSite(this, 'sale items deals')" class="clickable-element text-gray-700 hover:text-green-600 cursor-pointer font-medium transition-colors">Sale</a>
+                                        <a onclick="generateSite(this, 'customer account dashboard')" class="clickable-element text-gray-700 hover:text-green-600 cursor-pointer font-medium transition-colors">Account</a>
+                                        <a onclick="generateSite(this, 'shopping cart checkout')" class="clickable-element bg-green-600 text-white px-6 py-2 rounded-lg cursor-pointer gentle-hover font-medium">Cart (3)</a>
+                                    </nav>
+                                </div>
+                            </div>
+                        </header>
+                        
+                        <main class="max-w-7xl mx-auto px-4 py-20">
+                            <div class="text-center text-white mb-20">
+                                <h1 class="text-6xl font-bold mb-8 font-display">Discover Premium Quality</h1>
+                                <p class="text-2xl mb-10 max-w-3xl mx-auto leading-relaxed">Curated collections of exceptional products at unbeatable prices, delivered with care</p>
+                                <button onclick="generateSite(this, 'browse product catalog')" class="clickable-element bg-white text-green-600 px-10 py-4 rounded-lg text-lg font-semibold hover:bg-gray-100 gentle-hover natural-shadow">Shop Now</button>
+                            </div>
+                            
+                            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-20">
+                                <div onclick="generateSite(this, 'fashion clothing category')" class="clickable-element bg-white bg-opacity-95 p-8 rounded-lg cursor-pointer hover:bg-opacity-100 gentle-hover natural-shadow">
+                                    <div class="h-40 bg-gradient-to-br from-pink-300 to-purple-400 rounded-lg mb-6 flex items-center justify-center">
+                                        <div class="text-white text-lg font-semibold">Fashion</div>
+                                    </div>
+                                    <h3 class="text-xl font-semibold text-gray-800 mb-3">Fashion & Apparel</h3>
+                                    <p class="text-gray-600 text-sm mb-4 leading-relaxed">Latest trends and timeless classics for every style</p>
+                                    <div class="text-green-600 font-semibold">From $29.99</div>
+                                </div>
+                                <div onclick="generateSite(this, 'electronics technology store')" class="clickable-element bg-white bg-opacity-95 p-8 rounded-lg cursor-pointer hover:bg-opacity-100 gentle-hover natural-shadow">
+                                    <div class="h-40 bg-gradient-to-br from-blue-300 to-indigo-400 rounded-lg mb-6 flex items-center justify-center">
+                                        <div class="text-white text-lg font-semibold">Electronics</div>
+                                    </div>
+                                    <h3 class="text-xl font-semibold text-gray-800 mb-3">Electronics & Tech</h3>
+                                    <p class="text-gray-600 text-sm mb-4 leading-relaxed">Cutting-edge gadgets and premium accessories</p>
+                                    <div class="text-green-600 font-semibold">From $99.99</div>
+                                </div>
+                                <div onclick="generateSite(this, 'home decor furniture')" class="clickable-element bg-white bg-opacity-95 p-8 rounded-lg cursor-pointer hover:bg-opacity-100 gentle-hover natural-shadow">
+                                    <div class="h-40 bg-gradient-to-br from-green-300 to-teal-400 rounded-lg mb-6 flex items-center justify-center">
+                                        <div class="text-white text-lg font-semibold">Home & Garden</div>
+                                    </div>
+                                    <h3 class="text-xl font-semibold text-gray-800 mb-3">Home & Garden</h3>
+                                    <p class="text-gray-600 text-sm mb-4 leading-relaxed">Beautiful accessories to transform your space</p>
+                                    <div class="text-green-600 font-semibold">From $19.99</div>
+                                </div>
+                                <div onclick="generateSite(this, 'sports fitness equipment')" class="clickable-element bg-white bg-opacity-95 p-8 rounded-lg cursor-pointer hover:bg-opacity-100 gentle-hover natural-shadow">
+                                    <div class="h-40 bg-gradient-to-br from-orange-300 to-red-400 rounded-lg mb-6 flex items-center justify-center">
+                                        <div class="text-white text-lg font-semibold">Sports & Fitness</div>
+                                    </div>
+                                    <h3 class="text-xl font-semibold text-gray-800 mb-3">Sports & Fitness</h3>
+                                    <p class="text-gray-600 text-sm mb-4 leading-relaxed">Professional athletic gear and fitness equipment</p>
+                                    <div class="text-green-600 font-semibold">From $39.99</div>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-white bg-opacity-95 p-10 rounded-lg natural-shadow">
+                                <h2 class="text-3xl font-bold text-gray-800 mb-10 text-center font-display">Featured Products</h2>
+                                <div class="grid md:grid-cols-3 gap-8">
+                                    <div onclick="generateSite(this, 'premium product details')" class="clickable-element p-6 subtle-border rounded-lg cursor-pointer hover:bg-green-50 gentle-hover">
+                                        <div class="h-48 bg-gradient-to-br from-purple-300 to-pink-400 rounded-lg mb-6"></div>
+                                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Premium Collection Item</h3>
+                                        <p class="text-gray-600 text-sm mb-4 leading-relaxed">Limited edition piece crafted with exceptional attention to detail</p>
+                                        <div class="flex justify-between items-center">
+                                            <div class="space-x-2">
+                                                <span class="text-green-600 font-bold text-lg">$149.99</span>
+                                                <span class="text-gray-500 line-through">$199.99</span>
+                                            </div>
+                                            <div class="text-yellow-500">★★★★★</div>
+                                        </div>
+                                    </div>
+                                    <div onclick="generateSite(this, 'bestseller product comparison')" class="clickable-element p-6 subtle-border rounded-lg cursor-pointer hover:bg-green-50 gentle-hover">
+                                        <div class="h-48 bg-gradient-to-br from-blue-300 to-purple-400 rounded-lg mb-6"></div>
+                                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Customer Favorite</h3>
+                                        <p class="text-gray-600 text-sm mb-4 leading-relaxed">Our most popular item with thousands of 5-star reviews</p>
+                                        <div class="flex justify-between items-center">
+                                            <span class="text-green-600 font-bold text-lg">$79.99</span>
+                                            <button onclick="generateSite(this, 'add to cart process'); event.stopPropagation();" class="clickable-element bg-green-600 text-white px-4 py-2 rounded-lg text-sm gentle-hover">Add to Cart</button>
+                                        </div>
+                                    </div>
+                                    <div onclick="generateSite(this, 'customer reviews testimonials')" class="clickable-element p-6 subtle-border rounded-lg cursor-pointer hover:bg-green-50 gentle-hover">
+                                        <div class="h-48 bg-gradient-to-br from-green-300 to-blue-400 rounded-lg mb-6"></div>
+                                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Top Rated Excellence</h3>
+                                        <p class="text-gray-600 text-sm mb-4 leading-relaxed">Exceptional quality backed by our satisfaction guarantee</p>
+                                        <div class="flex justify-between items-center">
+                                            <span class="text-green-600 font-bold text-lg">$89.99</span>
+                                            <div class="text-yellow-500">★★★★★ (2,847)</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </main>
+                    </div>
+                `;
+            }

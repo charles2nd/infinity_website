@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infinity Website Loophole - Demo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .animate-spin {
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-blue-50 via-white to-indigo-50">
+    <!-- Top Controls -->
+    <div class="sticky top-0 bg-white/80 backdrop-blur-sm border-b border-gray-200 z-10">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+                <svg class="w-8 h-8 text-blue-600" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M18.6 6.62c-1.44 0-2.8.56-3.77 1.53L12 10.66 10.48 9.14A5.37 5.37 0 0 0 6.62 7.56c-2.94 0-5.34 2.4-5.34 5.34s2.4 5.34 5.34 5.34c1.44 0 2.8-.56 3.77-1.53L12 14.19l1.52 1.52a5.37 5.37 0 0 0 3.77 1.53c2.94 0 5.34-2.4 5.34-5.34s-2.4-5.34-5.34-5.34zM6.62 16.64c-2.02 0-3.64-1.62-3.64-3.64s1.62-3.64 3.64-3.64c.96 0 1.86.37 2.53 1.05L10.66 12l-1.51 1.51A3.53 3.53 0 0 1 6.62 16.64zm11.98 0c-.96 0-1.86-.37-2.53-1.05L13.34 12l1.51-1.51a3.53 3.53 0 0 1 2.53-1.05c2.02 0 3.64 1.62 3.64 3.64s-1.62 3.64-3.64 3.64z"/>
+                </svg>
+                <span class="text-xl font-semibold text-gray-900">Infinity Loop</span>
+                <span id="depth-counter" class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm hidden">Depth: 0</span>
+            </div>
+            
+            <div class="flex items-center space-x-2">
+                <button onclick="toggleStats()" class="p-2 rounded-lg bg-gray-100 hover:bg-gray-200 transition-colors" title="Toggle Statistics">
+                    <svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 13l4-4 4 4 10-10M3 21h18"/>
+                    </svg>
+                </button>
+                
+                <button onclick="startNewJourney()" class="flex items-center space-x-2 bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition-colors">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M1 4v6h6M23 20v-6h-6"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/>
+                    </svg>    
+                    <span>New Journey</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container mx-auto px-4 py-8">
+        <!-- Statistics -->
+        <div id="stats" class="bg-gray-900 text-white rounded-xl p-6 mb-8 hidden">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                <div>
+                    <div id="stat-pages" class="text-2xl font-bold text-blue-400">0</div>
+                    <div class="text-sm text-gray-300">Pages Explored</div>
+                </div>
+                <div>
+                    <div id="stat-types" class="text-2xl font-bold text-green-400">0</div>
+                    <div class="text-sm text-gray-300">Content Types</div>
+                </div>
+                <div>
+                    <div id="stat-diversity" class="text-2xl font-bold text-purple-400">100</div>
+                    <div class="text-sm text-gray-300">Diversity Score</div>
+                </div>
+                <div>
+                    <div id="stat-time" class="text-2xl font-bold text-orange-400">0s</div>
+                    <div class="text-sm text-gray-300">Avg. Time/Page</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading State -->
+        <div id="loading" class="text-center py-16 hidden">
+            <div class="w-12 h-12 mx-auto mb-4">
+                <div class="animate-spin rounded-full border-4 border-blue-600 border-t-transparent w-12 h-12"></div>
+            </div>
+            <p class="text-xl text-gray-600 mb-2">Generating your next page...</p>
+            <p class="text-sm text-gray-500">This may take a few moments</p>
+        </div>
+
+        <!-- Welcome State - First Page -->
+        <div id="welcome" class="text-center py-16">
+            <svg class="w-20 h-20 text-blue-600 mx-auto mb-8" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M18.6 6.62c-1.44 0-2.8.56-3.77 1.53L12 10.66 10.48 9.14A5.37 5.37 0 0 0 6.62 7.56c-2.94 0-5.34 2.4-5.34 5.34s2.4 5.34 5.34 5.34c1.44 0 2.8-.56 3.77-1.53L12 14.19l1.52 1.52a5.37 5.37 0 0 0 3.77 1.53c2.94 0 5.34-2.4 5.34-5.34s-2.4-5.34-5.34-5.34zM6.62 16.64c-2.02 0-3.64-1.62-3.64-3.64s1.62-3.64 3.64-3.64c.96 0 1.86.37 2.53 1.05L10.66 12l-1.51 1.51A3.53 3.53 0 0 1 6.62 16.64zm11.98 0c-.96 0-1.86-.37-2.53-1.05L13.34 12l1.51-1.51a3.53 3.53 0 0 1 2.53-1.05c2.02 0 3.64 1.62 3.64 3.64s-1.62 3.64-3.64 3.64z"/>
+            </svg>
+            <h1 class="text-5xl font-bold text-gray-900 mb-6">Welcome to the Infinity Loophole</h1>
+            <p class="text-xl text-gray-600 mb-8 max-w-2xl mx-auto">
+                Click the button below to begin your infinite journey through AI-generated websites. 
+                Each page leads to more pages, creating endless exploration possibilities.
+            </p>
+            <button onclick="generatePage()" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-4 px-8 rounded-xl text-lg transition-all duration-200 transform hover:scale-105">
+                Start Your Journey
+            </button>
+        </div>
+
+        <!-- Generated Page Content -->
+        <div id="page-content" class="hidden">
+            <div class="max-w-6xl mx-auto">
+                <!-- Page Header -->
+                <header class="mb-8 text-center">
+                    <h1 id="page-title" class="text-4xl md:text-5xl font-bold text-gray-900 mb-4"></h1>
+                    <p id="page-description" class="text-xl text-gray-600 max-w-3xl mx-auto"></p>
+                </header>
+
+                <!-- Hero Section -->
+                <section id="page-hero" class="mb-12 rounded-lg overflow-hidden"></section>
+
+                <!-- Main Content -->
+                <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+                    <main id="page-main" class="lg:col-span-4 prose prose-lg max-w-none"></main>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <nav id="page-navigation" class="mt-16 max-w-4xl mx-auto">
+                <h3 class="text-2xl font-semibold text-center mb-8 text-gray-800">Continue Your Journey</h3>
+                <div id="nav-buttons" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+            </nav>
+        </div>
+    </div>
+
+    <script>
+        // Global state
+        let currentDepth = 0;
+        let visitedTypes = new Set();
+        let pageHistory = [];
+        let startTime = Date.now();
+
+        // Sample fallback content
+        const samplePages = [
+            {
+                title: "Tech Startup Blog",
+                pageType: "blog",
+                content: {
+                    hero: '<div class="text-center py-16 bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-lg mb-8"><h1 class="text-4xl font-bold mb-4">The Future of AI Development</h1><p class="text-xl">Exploring cutting-edge technologies that will shape tomorrow</p></div>',
+                    main: '<div class="prose prose-lg max-w-none"><p class="text-lg mb-6">In the rapidly evolving world of artificial intelligence, we stand at the precipice of revolutionary change. From machine learning algorithms that can predict market trends to neural networks that create art, AI is reshaping every industry.</p><p class="text-lg mb-6">Our startup journey began three years ago with a simple vision: make AI accessible to everyone. Today, we\'ve helped over 10,000 businesses integrate intelligent solutions into their workflows.</p><div class="bg-blue-50 p-6 rounded-lg"><h3 class="text-xl font-semibold mb-3">Key Achievements</h3><ul class="list-disc list-inside space-y-2"><li>Developed 15+ AI-powered tools</li><li>Served customers in 50+ countries</li><li>Achieved 99.9% uptime reliability</li><li>Built a community of 25,000+ developers</li></ul></div></div>'
+                },
+                navigation: [
+                    { label: "Our Products", type: "product", context: "Explore our AI solutions" },
+                    { label: "About Our Team", type: "about", context: "Meet the founders" },
+                    { label: "Contact Us", type: "contact", context: "Get in touch" }
+                ],
+                metadata: { description: "Discover how our AI startup is revolutionizing the tech industry" }
+            },
+            {
+                title: "Premium Design Services",
+                pageType: "service",
+                content: {
+                    hero: '<div class="text-center py-16 bg-gradient-to-r from-green-500 to-blue-500 text-white rounded-lg mb-8"><h1 class="text-4xl font-bold mb-4">Transform Your Brand</h1><p class="text-xl">Professional design services that make your business stand out</p></div>',
+                    main: '<div class="prose prose-lg max-w-none"><p class="text-lg mb-6">We specialize in creating stunning visual identities that capture your brand\'s essence and connect with your audience. Our team of expert designers has worked with startups to Fortune 500 companies.</p><div class="grid grid-cols-1 md:grid-cols-2 gap-8 my-8"><div class="bg-white p-6 rounded-lg shadow-md"><h3 class="text-xl font-semibold mb-3">Brand Identity</h3><p>Complete brand packages including logos, colors, typography, and guidelines.</p></div><div class="bg-white p-6 rounded-lg shadow-md"><h3 class="text-xl font-semibold mb-3">Web Design</h3><p>Modern, responsive websites that convert visitors into customers.</p></div></div><p class="text-lg mb-6">Ready to elevate your brand? Let\'s create something amazing together.</p></div>'
+                },
+                navigation: [
+                    { label: "View Portfolio", type: "portfolio", context: "See our best work" },
+                    { label: "Service Packages", type: "product", context: "Pricing and options" },
+                    { label: "Client Testimonials", type: "blog", context: "Success stories" }
+                ],
+                metadata: { description: "Professional design services to transform your brand identity" }
+            },
+            {
+                title: "Creative Portfolio Showcase",
+                pageType: "portfolio",
+                content: {
+                    hero: '<div class="text-center py-16 bg-gradient-to-r from-purple-500 to-pink-500 text-white rounded-lg mb-8"><h1 class="text-4xl font-bold mb-4">Creative Excellence</h1><p class="text-xl">A curated collection of our finest work</p></div>',
+                    main: '<div class="prose prose-lg max-w-none"><p class="text-lg mb-6">Welcome to my creative universe. Each project represents a unique challenge overcome through innovative thinking and meticulous attention to detail.</p><div class="grid grid-cols-1 md:grid-cols-3 gap-6 my-8"><div class="bg-white rounded-lg overflow-hidden shadow-md"><img src="data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'300\' height=\'200\' viewBox=\'0 0 300 200\'%3E%3Crect width=\'300\' height=\'200\' fill=\'%23f3f4f6\'/%3E%3Ctext x=\'50%25\' y=\'50%25\' text-anchor=\'middle\' dy=\'.3em\' fill=\'%236b7280\'%3EProject 1%3C/text%3E%3C/svg%3E" alt="Project 1" class="w-full h-48 object-cover"><div class="p-4"><h3 class="font-semibold mb-2">Brand Redesign</h3><p class="text-sm text-gray-600">Complete visual identity overhaul</p></div></div><div class="bg-white rounded-lg overflow-hidden shadow-md"><img src="data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'300\' height=\'200\' viewBox=\'0 0 300 200\'%3E%3Crect width=\'300\' height=\'200\' fill=\'%23f3f4f6\'/%3E%3Ctext x=\'50%25\' y=\'50%25\' text-anchor=\'middle\' dy=\'.3em\' fill=\'%236b7280\'%3EProject 2%3C/text%3E%3C/svg%3E" alt="Project 2" class="w-full h-48 object-cover"><div class="p-4"><h3 class="font-semibold mb-2">E-commerce Site</h3><p class="text-sm text-gray-600">Modern shopping experience</p></div></div><div class="bg-white rounded-lg overflow-hidden shadow-md"><img src="data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'300\' height=\'200\' viewBox=\'0 0 300 200\'%3E%3Crect width=\'300\' height=\'200\' fill=\'%23f3f4f6\'/%3E%3Ctext x=\'50%25\' y=\'50%25\' text-anchor=\'middle\' dy=\'.3em\' fill=\'%236b7280\'%3EProject 3%3C/text%3E%3C/svg%3E" alt="Project 3" class="w-full h-48 object-cover"><div class="p-4"><h3 class="font-semibold mb-2">Mobile App</h3><p class="text-sm text-gray-600">iOS and Android design</p></div></div></div></div>'
+                },
+                navigation: [
+                    { label: "More Projects", type: "portfolio", context: "Additional work samples" },
+                    { label: "Design Process", type: "blog", context: "How we work" },
+                    { label: "Hire Me", type: "contact", context: "Start a project" }
+                ],
+                metadata: { description: "Explore our creative portfolio showcasing innovative design solutions" }
+            }
+        ];
+
+        function generatePage(context = {}) {
+            showLoading();
+            
+            // Simulate AI generation delay
+            setTimeout(() => {
+                const randomPage = samplePages[Math.floor(Math.random() * samplePages.length)];
+                displayPage(randomPage);
+                hideLoading();
+                updateStats();
+            }, 2000);
+        }
+
+        function displayPage(page) {
+            // Hide welcome, show content
+            document.getElementById('welcome').classList.add('hidden');
+            document.getElementById('page-content').classList.remove('hidden');
+
+            // Update page content
+            document.getElementById('page-title').textContent = page.title;
+            document.getElementById('page-description').textContent = page.metadata.description;
+            document.getElementById('page-hero').innerHTML = page.content.hero;
+            document.getElementById('page-main').innerHTML = page.content.main;
+
+            // Update navigation
+            const navButtons = document.getElementById('nav-buttons');
+            navButtons.innerHTML = '';
+            page.navigation.forEach((navItem, index) => {
+                const button = document.createElement('button');
+                button.className = 'group bg-white hover:bg-blue-50 border-2 border-blue-200 hover:border-blue-400 rounded-xl p-6 text-left transition-all duration-200 transform hover:scale-105';
+                button.innerHTML = `
+                    <div class="flex items-start space-x-3">
+                        <svg class="w-5 h-5 text-blue-600 mt-1 group-hover:text-blue-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                        </svg>
+                        <div>
+                            <h4 class="font-semibold text-gray-900 mb-2 group-hover:text-blue-900">${navItem.label}</h4>
+                            <p class="text-sm text-gray-600 group-hover:text-gray-700">${navItem.context}</p>
+                            <span class="inline-block mt-2 text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded">${navItem.type}</span>
+                        </div>
+                    </div>
+                `;
+                button.onclick = () => generatePage({ type: navItem.type });
+                navButtons.appendChild(button);
+            });
+
+            // Update tracking
+            currentDepth++;
+            visitedTypes.add(page.pageType);
+            pageHistory.push({ ...page, timestamp: Date.now() });
+
+            // Update depth counter
+            const depthCounter = document.getElementById('depth-counter');
+            depthCounter.textContent = `Depth: ${currentDepth}`;
+            depthCounter.classList.remove('hidden');
+
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function showLoading() {
+            document.getElementById('loading').classList.remove('hidden');
+            document.getElementById('page-content').classList.add('hidden');
+        }
+
+        function hideLoading() {
+            document.getElementById('loading').classList.add('hidden');
+        }
+
+        function updateStats() {
+            document.getElementById('stat-pages').textContent = currentDepth;
+            document.getElementById('stat-types').textContent = visitedTypes.size;
+            
+            // Calculate diversity score
+            const recentTypes = pageHistory.slice(-5).map(p => p.pageType);
+            const uniqueRecent = new Set(recentTypes);
+            const diversityScore = Math.round((uniqueRecent.size / Math.min(5, recentTypes.length)) * 100);
+            document.getElementById('stat-diversity').textContent = diversityScore;
+            
+            // Calculate average time
+            if (pageHistory.length > 1) {
+                const totalTime = Date.now() - startTime;
+                const avgTime = Math.round(totalTime / pageHistory.length / 1000);
+                document.getElementById('stat-time').textContent = `${avgTime}s`;
+            }
+        }
+
+        function toggleStats() {
+            const stats = document.getElementById('stats');
+            stats.classList.toggle('hidden');
+        }
+
+        function startNewJourney() {
+            // Reset everything
+            currentDepth = 0;
+            visitedTypes.clear();
+            pageHistory = [];
+            startTime = Date.now();
+            
+            // Reset UI
+            document.getElementById('page-content').classList.add('hidden');
+            document.getElementById('welcome').classList.remove('hidden');
+            document.getElementById('depth-counter').classList.add('hidden');
+            document.getElementById('stats').classList.add('hidden');
+            
+            updateStats();
+        }
+    </script>
+</body>
+</html>
