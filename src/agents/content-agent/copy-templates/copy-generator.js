@@ -600,4 +600,4 @@ class CopyGenerator {
   }
 }
 
-module.exports = CopyGenerator;
+export default CopyGenerator;

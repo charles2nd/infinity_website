@@ -1,0 +1,355 @@
+<\!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infinite AI Internet - Automated Test Suite</title>
+    <style>
+        body { font-family: monospace; padding: 20px; background: #f5f5f5; }
+        .test-container { max-width: 1200px; margin: 0 auto; }
+        .test-results { background: white; padding: 20px; border-radius: 8px; margin: 20px 0; }
+        .test-passed { color: #22c55e; }
+        .test-failed { color: #ef4444; }
+        .test-warning { color: #f59e0b; }
+        .demo-frame { width: 100%; height: 600px; border: 2px solid #ddd; border-radius: 8px; }
+        .test-log { background: #000; color: #00ff00; padding: 15px; border-radius: 8px; font-size: 12px; max-height: 400px; overflow-y: auto; }
+        button { padding: 10px 20px; margin: 5px; background: #3b82f6; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        button:hover { background: #2563eb; }
+        .status-indicator { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 8px; }
+        .status-pass { background: #22c55e; }
+        .status-fail { background: #ef4444; }
+        .status-pending { background: #f59e0b; }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>🧪 Infinite AI Internet - Automated Test Suite</h1>
+        
+        <div class="test-results">
+            <h2>Test Controls</h2>
+            <button onclick="runAllTests()">Run All Tests</button>
+            <button onclick="runFunctionalityTests()">Test Button Functionality</button>
+            <button onclick="runNavigationTests()">Test Navigation</button>
+            <button onclick="runContextTests()">Test Context Analysis</button>
+            <button onclick="clearLog()">Clear Log</button>
+        </div>
+
+        <div class="test-results">
+            <h2>Demo Frame</h2>
+            <iframe id="demoFrame" class="demo-frame" src="demo-infinite-ai-fixed.html"></iframe>
+        </div>
+
+        <div class="test-results">
+            <h2>Test Results</h2>
+            <div id="testResults"></div>
+        </div>
+
+        <div class="test-results">
+            <h2>Test Log</h2>
+            <div id="testLog" class="test-log"></div>
+        </div>
+    </div>
+
+    <script>
+        let testResults = [];
+        let testLog = [];
+
+        function log(message, type = 'info') {
+            const timestamp = new Date().toLocaleTimeString();
+            const logEntry = `[${timestamp}] ${message}`;
+            testLog.push(logEntry);
+            
+            const logElement = document.getElementById('testLog');
+            logElement.innerHTML = testLog.join('\n');
+            logElement.scrollTop = logElement.scrollHeight;
+            
+            console.log(logEntry);
+        }
+
+        function addTestResult(testName, passed, details = '') {
+            testResults.push({ testName, passed, details });
+            updateTestResults();
+        }
+
+        function updateTestResults() {
+            const resultsDiv = document.getElementById('testResults');
+            resultsDiv.innerHTML = testResults.map(result => {
+                const statusClass = result.passed ? 'status-pass' : 'status-fail';
+                const textClass = result.passed ? 'test-passed' : 'test-failed';
+                return `
+                    <div style="margin: 8px 0;">
+                        <span class="status-indicator ${statusClass}"></span>
+                        <span class="${textClass}">
+                            ${result.testName} ${result.passed ? '✅' : '❌'}
+                        </span>
+                        ${result.details ? `<br><small style="margin-left: 20px; color: #666;">${result.details}</small>` : ''}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function clearLog() {
+            testLog = [];
+            testResults = [];
+            document.getElementById('testLog').innerHTML = '';
+            document.getElementById('testResults').innerHTML = '';
+            log('Test log cleared');
+        }
+
+        async function waitForFrameLoad() {
+            return new Promise((resolve) => {
+                const frame = document.getElementById('demoFrame');
+                if (frame.contentDocument && frame.contentDocument.readyState === 'complete') {
+                    resolve();
+                } else {
+                    frame.onload = () => resolve();
+                }
+            });
+        }
+
+        function getFrameWindow() {
+            return document.getElementById('demoFrame').contentWindow;
+        }
+
+        async function runAllTests() {
+            log('🧪 Starting comprehensive test suite...');
+            clearLog();
+            
+            await waitForFrameLoad();
+            
+            await runBasicTests();
+            await runFunctionalityTests();
+            await runNavigationTests();
+            await runContextTests();
+            await runUITests();
+            
+            const totalTests = testResults.length;
+            const passedTests = testResults.filter(r => r.passed).length;
+            const failedTests = totalTests - passedTests;
+            
+            log(`\n🏁 Test Suite Complete\!`);
+            log(`📊 Results: ${passedTests}/${totalTests} tests passed`);
+            if (failedTests > 0) {
+                log(`⚠️  ${failedTests} tests failed - see details above`);
+            } else {
+                log(`🎉 All tests passed successfully\!`);
+            }
+        }
+
+        async function runBasicTests() {
+            log('\n--- Basic Structure Tests ---');
+            
+            const frameWindow = getFrameWindow();
+            const frameDoc = frameWindow.document;
+            
+            // Test 1: Check if required global functions exist
+            const requiredFunctions = ['generateSite', 'goBack', 'goForward', 'refresh'];
+            let functionsExist = true;
+            
+            requiredFunctions.forEach(funcName => {
+                if (typeof frameWindow[funcName] === 'function') {
+                    log(`✅ ${funcName} function exists`);
+                } else {
+                    log(`❌ ${funcName} function missing`);
+                    functionsExist = false;
+                }
+            });
+            
+            addTestResult('Global Functions Available', functionsExist);
+            
+            // Test 2: Check if aiInternet instance exists
+            const hasAIInstance = typeof frameWindow.aiInternet \!== 'undefined';
+            addTestResult('AI Internet Instance', hasAIInstance, 
+                hasAIInstance ? 'Instance found and initialized' : 'aiInternet instance missing');
+            log(hasAIInstance ? '✅ aiInternet instance exists' : '❌ aiInternet instance missing');
+            
+            // Test 3: Check required DOM elements
+            const requiredElements = ['loadingOverlay', 'urlDisplay', 'clickCounter', 'backBtn', 'forwardBtn', 'websiteContainer'];
+            let elementsExist = true;
+            
+            requiredElements.forEach(id => {
+                const element = frameDoc.getElementById(id);
+                if (element) {
+                    log(`✅ Element ${id} exists`);
+                } else {
+                    log(`❌ Element ${id} missing`);
+                    elementsExist = false;
+                }
+            });
+            
+            addTestResult('Required DOM Elements', elementsExist);
+        }
+
+        async function runFunctionalityTests() {
+            log('\n--- Button Functionality Tests ---');
+            
+            const frameWindow = getFrameWindow();
+            const frameDoc = frameWindow.document;
+            
+            // Test buttons with onclick handlers
+            const onclickButtons = frameDoc.querySelectorAll('button[onclick*="generateSite"], div[onclick*="generateSite"], a[onclick*="generateSite"]');
+            const buttonCount = onclickButtons.length;
+            
+            log(`Found ${buttonCount} elements with generateSite onclick handlers`);
+            addTestResult('Button Elements Found', buttonCount > 0, `${buttonCount} clickable elements found`);
+            
+            // Test specific button types
+            const buttonTests = [
+                { text: 'Start Free Trial', expectedType: 'tech/saas' },
+                { text: 'Book Reservation', expectedType: 'restaurant' },
+                { text: 'Shop Now', expectedType: 'e-commerce' },
+                { text: 'Begin Your Journey', expectedType: 'generic' }
+            ];
+            
+            // Test click counter functionality
+            const initialCount = frameDoc.getElementById('clickCounter').textContent;
+            log(`Initial click counter: ${initialCount}`);
+            
+            // Simulate a button click
+            if (onclickButtons.length > 0) {
+                try {
+                    const testButton = onclickButtons[0];
+                    log(`Testing click on: "${testButton.textContent.trim()}"`);
+                    
+                    // Store original values
+                    const originalURL = frameDoc.getElementById('urlDisplay').textContent;
+                    
+                    // Simulate click
+                    testButton.click();
+                    
+                    // Wait a moment for processing
+                    await new Promise(resolve => setTimeout(resolve, 100));
+                    
+                    addTestResult('Button Click Simulation', true, 'Successfully simulated button click');
+                    log('✅ Button click simulation successful');
+                    
+                } catch (error) {
+                    addTestResult('Button Click Simulation', false, `Error: ${error.message}`);
+                    log(`❌ Button click simulation failed: ${error.message}`);
+                }
+            }
+        }
+
+        async function runNavigationTests() {
+            log('\n--- Navigation Tests ---');
+            
+            const frameWindow = getFrameWindow();
+            const frameDoc = frameWindow.document;
+            
+            // Test navigation button states
+            const backBtn = frameDoc.getElementById('backBtn');
+            const forwardBtn = frameDoc.getElementById('forwardBtn');
+            
+            const backDisabled = backBtn.disabled;
+            const forwardDisabled = forwardBtn.disabled;
+            
+            log(`Back button disabled: ${backDisabled}`);
+            log(`Forward button disabled: ${forwardDisabled}`);
+            
+            // Initially, back and forward should be disabled
+            addTestResult('Initial Navigation State', backDisabled && forwardDisabled, 
+                'Back and forward buttons correctly disabled on startup');
+            
+            // Test refresh functionality
+            try {
+                frameWindow.refresh();
+                addTestResult('Refresh Function', true, 'Refresh function executed without errors');
+                log('✅ Refresh function works');
+            } catch (error) {
+                addTestResult('Refresh Function', false, `Error: ${error.message}`);
+                log(`❌ Refresh function failed: ${error.message}`);
+            }
+        }
+
+        async function runContextTests() {
+            log('\n--- Context Analysis Tests ---');
+            
+            const frameWindow = getFrameWindow();
+            
+            if (\!frameWindow.aiInternet) {
+                addTestResult('Context Analysis', false, 'aiInternet instance not available');
+                return;
+            }
+            
+            // Test context analysis with different button types
+            const testCases = [
+                { context: 'start free trial', expectedTypes: ['tech', 'saas', 'software'] },
+                { context: 'book reservation', expectedTypes: ['restaurant', 'hotel', 'dining'] },
+                { context: 'shop now', expectedTypes: ['e-commerce', 'retail', 'store'] },
+                { context: 'contact us', expectedTypes: ['consulting', 'professional', 'business'] },
+                { context: 'view menu', expectedTypes: ['restaurant', 'cafe', 'food'] }
+            ];
+            
+            let contextTestsPassed = 0;
+            
+            testCases.forEach(testCase => {
+                try {
+                    // Create mock element
+                    const mockElement = frameWindow.document.createElement('button');
+                    mockElement.textContent = testCase.context;
+                    
+                    const businessType = frameWindow.aiInternet.analyzeContext(mockElement);
+                    log(`"${testCase.context}" → ${businessType}`);
+                    
+                    // Check if the result makes sense (not checking exact match due to randomness)
+                    const isValidType = businessType && businessType.length > 0;
+                    if (isValidType) {
+                        contextTestsPassed++;
+                        log(`✅ Context "${testCase.context}" generated valid business type`);
+                    } else {
+                        log(`❌ Context "${testCase.context}" failed to generate business type`);
+                    }
+                } catch (error) {
+                    log(`❌ Context analysis failed for "${testCase.context}": ${error.message}`);
+                }
+            });
+            
+            addTestResult('Context Analysis', contextTestsPassed === testCases.length, 
+                `${contextTestsPassed}/${testCases.length} context tests passed`);
+        }
+
+        async function runUITests() {
+            log('\n--- UI/UX Tests ---');
+            
+            const frameWindow = getFrameWindow();
+            const frameDoc = frameWindow.document;
+            
+            // Test loading overlay
+            const loadingOverlay = frameDoc.getElementById('loadingOverlay');
+            const hasLoadingOverlay = \!\!loadingOverlay;
+            
+            addTestResult('Loading Overlay Present', hasLoadingOverlay);
+            log(hasLoadingOverlay ? '✅ Loading overlay found' : '❌ Loading overlay missing');
+            
+            // Test CSS classes
+            const requiredClasses = ['clickable-element', 'gentle-hover', 'natural-shadow'];
+            let cssClassesFound = 0;
+            
+            requiredClasses.forEach(className => {
+                const elements = frameDoc.getElementsByClassName(className);
+                if (elements.length > 0) {
+                    cssClassesFound++;
+                    log(`✅ CSS class "${className}" found (${elements.length} elements)`);
+                } else {
+                    log(`❌ CSS class "${className}" not found`);
+                }
+            });
+            
+            addTestResult('CSS Classes', cssClassesFound === requiredClasses.length, 
+                `${cssClassesFound}/${requiredClasses.length} required CSS classes found`);
+            
+            // Test responsive design elements
+            const responsiveElements = frameDoc.querySelectorAll('.md\\:grid-cols-2, .md\\:grid-cols-3, .md\\:grid-cols-4');
+            addTestResult('Responsive Design', responsiveElements.length > 0, 
+                `${responsiveElements.length} responsive grid elements found`);
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            log('🚀 Test suite loaded and ready');
+            log('Click "Run All Tests" to start comprehensive testing');
+        });
+    </script>
+</body>
+</html>
+EOF < /dev/null

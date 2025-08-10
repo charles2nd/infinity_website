@@ -247,67 +247,86 @@ const InfiniteAIBrowser = () => {
     }, [currentIndex, history, currentWebsite]);
 
     return (
-        <div className="h-screen flex flex-col bg-gray-50">
+        <div className="h-screen flex flex-col bg-gradient-to-br from-slate-50 to-slate-100">
             {/* Loading Overlay */}
             {isLoading && (
-                <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-                    <div className="bg-white rounded-lg p-8 text-center max-w-sm mx-4">
-                        <div className="animate-pulse mb-4">
-                            <div className="w-16 h-16 mx-auto rounded-full bg-blue-500"></div>
+                <div className="fixed inset-0 bg-black bg-opacity-60 backdrop-blur-sm flex items-center justify-center z-50 fade-in">
+                    <div className="modern-card p-8 text-center max-w-md mx-4 slide-up">
+                        <div className="mb-6">
+                            <div className="w-20 h-20 mx-auto rounded-full bg-gradient-infinity flex items-center justify-center loading-spin">
+                                <div className="w-6 h-6 bg-white rounded-full"></div>
+                            </div>
                         </div>
-                        <h3 className="text-xl font-semibold mb-2">Generating AI Website...</h3>
-                        <p className="text-gray-600">{loadingMessage}</p>
-                        <div className="mt-4 text-sm text-gray-500">
-                            This may take a few moments...
+                        <h3 className="text-2xl font-bold mb-3 text-gradient">Generating AI Website...</h3>
+                        <p className="text-slate-600 mb-2">{loadingMessage}</p>
+                        <div className="mt-4 text-sm text-slate-500">
+                            Creating unique experiences just for you...
+                        </div>
+                        <div className="mt-4 w-full bg-slate-200 rounded-full h-1">
+                            <div className="h-1 bg-gradient-infinity rounded-full animate-pulse" style={{ width: '70%' }}></div>
                         </div>
                     </div>
                 </div>
             )}
 
             {/* Browser Navigation Bar */}
-            <div className="bg-white shadow-sm border-b border-gray-200 p-4 flex-shrink-0">
+            <div className="bg-white/80 backdrop-blur-lg shadow-lg border-b border-white/20 p-4 flex-shrink-0">
                 <div className="flex items-center space-x-4">
                     <div className="flex space-x-2">
                         <button
                             onClick={goBack}
                             disabled={currentIndex <= 0}
-                            className="p-2 rounded-lg bg-gray-100 hover:bg-gray-200 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                            className="p-3 rounded-xl bg-slate-100 hover:bg-slate-200 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200 hover:scale-105 disabled:hover:scale-100"
                             title="Go Back (Ctrl+←)"
                         >
-                            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <svg className="w-5 h-5 text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 19l-7-7 7-7"></path>
                             </svg>
                         </button>
                         <button
                             onClick={goForward}
                             disabled={currentIndex >= history.length - 1}
-                            className="p-2 rounded-lg bg-gray-100 hover:bg-gray-200 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                            className="p-3 rounded-xl bg-slate-100 hover:bg-slate-200 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200 hover:scale-105 disabled:hover:scale-100"
                             title="Go Forward (Ctrl+→)"
                         >
-                            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <svg className="w-5 h-5 text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7"></path>
                             </svg>
                         </button>
                         <button
                             onClick={refresh}
-                            className="p-2 rounded-lg bg-gray-100 hover:bg-gray-200 transition-colors"
+                            className="p-3 rounded-xl bg-slate-100 hover:bg-slate-200 transition-all duration-200 hover:scale-105"
                             title="Refresh (Ctrl+R)"
                         >
-                            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <svg className="w-5 h-5 text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
                             </svg>
                         </button>
                     </div>
                     
                     {/* URL Bar */}
-                    <div className="flex-1 bg-gray-100 rounded-lg px-4 py-2">
-                        <span className="text-gray-600 text-sm font-mono">{urlDisplay}</span>
+                    <div className="flex-1 bg-slate-100/50 backdrop-blur-sm rounded-xl px-5 py-3 border border-slate-200/50">
+                        <div className="flex items-center space-x-3">
+                            <div className="flex space-x-1">
+                                <div className="w-3 h-3 rounded-full bg-red-400"></div>
+                                <div className="w-3 h-3 rounded-full bg-yellow-400"></div>
+                                <div className="w-3 h-3 rounded-full bg-green-400"></div>
+                            </div>
+                            <span className="text-slate-600 text-sm font-mono flex-1">{urlDisplay}</span>
+                            <div className="w-4 h-4 rounded-full bg-green-500 animate-pulse"></div>
+                        </div>
                     </div>
                     
                     {/* Statistics */}
-                    <div className="text-sm text-gray-500 space-x-4">
-                        <span>Clicks: <span className="font-semibold text-blue-600">{clickCount}</span></span>
-                        <span>Sites: <span className="font-semibold text-purple-600">{history.length}</span></span>
+                    <div className="flex space-x-4">
+                        <div className="bg-infinity-purple/10 backdrop-blur-sm px-4 py-2 rounded-xl border border-infinity-purple/20">
+                            <span className="text-sm text-slate-600">Clicks:</span>
+                            <span className="ml-2 font-bold text-infinity-purple">{clickCount}</span>
+                        </div>
+                        <div className="bg-infinity-indigo/10 backdrop-blur-sm px-4 py-2 rounded-xl border border-infinity-indigo/20">
+                            <span className="text-sm text-slate-600">Sites:</span>
+                            <span className="ml-2 font-bold text-infinity-indigo">{history.length}</span>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -315,28 +334,40 @@ const InfiniteAIBrowser = () => {
             {/* Website Content Container */}
             <div 
                 ref={containerRef}
-                className="flex-1 overflow-auto"
+                className="flex-1 overflow-auto custom-scrollbar"
                 style={{ 
-                    scrollBehavior: 'smooth',
-                    // Custom scrollbar styling
-                    scrollbarWidth: 'thin',
-                    scrollbarColor: '#cbd5e0 #f7fafc'
+                    scrollBehavior: 'smooth'
                 }}
             >
                 {currentWebsite && (
                     <div 
                         dangerouslySetInnerHTML={{ __html: currentWebsite.html }}
-                        className="min-h-full"
+                        className="min-h-full fade-in"
                     />
                 )}
             </div>
 
+            {/* Floating Action Button */}
+            <div className="fixed bottom-6 right-6 z-40">
+                <button
+                    onClick={refresh}
+                    className="w-14 h-14 bg-gradient-infinity rounded-full shadow-glow hover:shadow-glow-lg transform hover:scale-110 transition-all duration-300 flex items-center justify-center group"
+                    title="Generate New Website"
+                >
+                    <svg className="w-6 h-6 text-white group-hover:rotate-180 transition-transform duration-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                    </svg>
+                </button>
+            </div>
+
             {/* Debug Info (only in development) */}
             {process.env.NODE_ENV === 'development' && (
-                <div className="fixed bottom-4 right-4 bg-black bg-opacity-75 text-white p-2 rounded text-xs">
-                    <div>Business: {currentWebsite?.businessType}</div>
-                    <div>Category: {currentWebsite?.category}</div>
-                    <div>History: {currentIndex + 1}/{history.length}</div>
+                <div className="fixed bottom-4 left-4 glass text-white p-3 rounded-xl text-xs z-30 border border-white/20">
+                    <div className="space-y-1">
+                        <div><span className="text-slate-300">Business:</span> <span className="text-white font-medium">{currentWebsite?.businessType}</span></div>
+                        <div><span className="text-slate-300">Category:</span> <span className="text-white font-medium">{currentWebsite?.category}</span></div>
+                        <div><span className="text-slate-300">History:</span> <span className="text-white font-medium">{currentIndex + 1}/{history.length}</span></div>
+                    </div>
                 </div>
             )}
         </div>

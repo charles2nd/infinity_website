@@ -775,4 +775,4 @@ class TeamGenerator {
   }
 }
 
-module.exports = TeamGenerator;
+export default TeamGenerator;

@@ -643,4 +643,4 @@ class TestimonialGenerator {
   }
 }
 
-module.exports = TestimonialGenerator;
+export default TestimonialGenerator;

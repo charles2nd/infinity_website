@@ -234,56 +234,100 @@ const InfiniteWebsiteGenerator = () => {
   }, []);
 
   return (
-    <div className="infinite-website-generator">
+    <div className="min-h-screen bg-gradient-infinity">
       {/* Top Controls - Only shown during loading or for metrics */}
       {(isGenerating || showMetrics || error || !currentWebsite) && (
-        <div className="generator-controls">
-          <div className="control-group">
-            <div className="generator-brand">
-              <span className="brand-icon">∞</span>
-              <span className="brand-text">Infinite Websites</span>
-              {generationCountRef.current > 0 && (
-                <span className="generation-counter">#{generationCountRef.current}</span>
-              )}
+        <div className="sticky top-0 bg-white/90 backdrop-blur-lg shadow-lg border-b border-white/20 p-4 z-50">
+          <div className="flex justify-between items-center max-w-7xl mx-auto">
+            <div className="flex items-center space-x-3">
+              <div className="flex items-center space-x-2">
+                <div className="text-3xl text-infinity-purple animate-bounce-subtle">∞</div>
+                <div className="text-xl font-bold text-slate-800">Infinite Websites</div>
+                {generationCountRef.current > 0 && (
+                  <div className="bg-infinity-purple text-white px-3 py-1 rounded-full text-sm font-medium">
+                    #{generationCountRef.current}
+                  </div>
+                )}
+              </div>
             </div>
-          </div>
 
-          <div className="control-group">
-            <button
-              onClick={() => setShowMetrics(!showMetrics)}
-              className="control-button metrics-toggle"
-              title="Toggle Metrics"
-            >
-              📊
-            </button>
-            
-            <button
-              onClick={() => generateWebsite()}
-              disabled={isGenerating}
-              className="control-button generate-button"
-            >
-              {isGenerating ? '⏳ Generating...' : '🎲 Generate New Site'}
-            </button>
-            
-            <button
-              onClick={startNewJourney}
-              className="control-button new-journey-button"
-              title="Start Fresh Journey"
-            >
-              🔄 New Journey
-            </button>
+            <div className="flex items-center space-x-3">
+              <button
+                onClick={() => setShowMetrics(!showMetrics)}
+                className="p-2 rounded-lg bg-slate-100 hover:bg-slate-200 transition-all duration-200 hover:scale-105"
+                title="Toggle Metrics"
+              >
+                <span className="text-lg">📊</span>
+              </button>
+              
+              <button
+                onClick={() => generateWebsite()}
+                disabled={isGenerating}
+                className="btn-modern disabled:opacity-50 disabled:transform-none disabled:shadow-none"
+              >
+                {isGenerating ? '⏳ Generating...' : '🎲 Generate New Site'}
+              </button>
+              
+              <button
+                onClick={startNewJourney}
+                className="px-4 py-2 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 font-medium transition-all duration-200 hover:scale-105"
+                title="Start Fresh Journey"
+              >
+                🔄 New Journey
+              </button>
+            </div>
           </div>
         </div>
       )}
 
       {/* Metrics Dashboard */}
-      {renderMetrics()}
+      {showMetrics && (
+        <div className="glass text-white p-6 m-4 rounded-xl border border-white/20 max-w-6xl mx-auto fade-in">
+          <h3 className="text-2xl font-bold mb-4 text-gradient">Generation Metrics</h3>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+            <div className="text-center">
+              <div className="text-3xl font-bold text-infinity-purple mb-1">{metrics.totalGenerated || 0}</div>
+              <div className="text-sm text-slate-300">Websites Generated</div>
+            </div>
+            <div className="text-center">
+              <div className="text-3xl font-bold text-infinity-indigo mb-1">{Math.round(metrics.averageGenerationTime || 0)}ms</div>
+              <div className="text-sm text-slate-300">Avg Generation Time</div>
+            </div>
+            <div className="text-center">
+              <div className="text-3xl font-bold text-infinity-blue mb-1">{Math.round(metrics.cacheHitRate || 0)}%</div>
+              <div className="text-sm text-slate-300">Cache Hit Rate</div>
+            </div>
+            <div className="text-center">
+              <div className="text-3xl font-bold text-infinity-light-blue mb-1">{generationHistory.length}</div>
+              <div className="text-sm text-slate-300">Session Length</div>
+            </div>
+          </div>
+          {metrics.lastGeneration && (
+            <div className="mt-6 p-4 bg-white/10 rounded-lg">
+              <h4 className="text-lg font-semibold mb-2">Last Generation</h4>
+              <p className="text-slate-200">
+                <span className="font-semibold text-white">{metrics.lastGeneration.businessType}</span>
+                <span className="text-slate-300"> ({metrics.lastGeneration.subtype}) - </span>
+                <span className="text-slate-300">{metrics.lastGeneration.totalPages} pages - </span>
+                <span className="text-slate-300">{metrics.lastGeneration.time}ms</span>
+                {metrics.lastGeneration.cached && <span className="text-green-300"> (cached)</span>}
+              </p>
+            </div>
+          )}
+        </div>
+      )}
 
       {/* Error Display */}
       {error && (
-        <div className="error-banner">
-          <p>⚠️ {error}</p>
-          <button onClick={() => generateWebsite()} className="retry-button">
+        <div className="bg-red-100 border border-red-400 text-red-700 px-6 py-4 m-4 rounded-lg flex justify-between items-center max-w-4xl mx-auto slide-up">
+          <p className="flex items-center space-x-2">
+            <span className="text-xl">⚠️</span>
+            <span>{error}</span>
+          </p>
+          <button 
+            onClick={() => generateWebsite()} 
+            className="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors font-medium"
+          >
             Try Again
           </button>
         </div>
@@ -291,67 +335,69 @@ const InfiniteWebsiteGenerator = () => {
 
       {/* Loading State */}
       {isGenerating && (
-        <div className="generation-loading">
-          <div className="loading-animation">
-            <div className="loading-spinner"></div>
+        <div className="flex flex-col items-center justify-center min-h-[80vh] text-white text-center p-8">
+          <div className="mb-8">
+            <div className="w-24 h-24 border-4 border-white/30 border-t-white rounded-full loading-spin mx-auto"></div>
           </div>
-          <h2>Creating Your Complete Business Website...</h2>
-          <div className="loading-progress">
-            <div className="progress-step">
-              <span className="step-icon">🏢</span>
-              <span>Generating business identity...</span>
+          <h2 className="text-4xl font-bold mb-8 text-gradient">Creating Your Complete Business Website...</h2>
+          <div className="space-y-4 max-w-md w-full">
+            <div className="flex items-center space-x-4 p-4 bg-white/10 rounded-lg glass slide-up">
+              <span className="text-2xl">🏢</span>
+              <span className="text-lg">Generating business identity...</span>
             </div>
-            <div className="progress-step">
-              <span className="step-icon">🎨</span>
-              <span>Designing website layout...</span>
+            <div className="flex items-center space-x-4 p-4 bg-white/10 rounded-lg glass slide-up" style={{ animationDelay: '0.1s' }}>
+              <span className="text-2xl">🎨</span>
+              <span className="text-lg">Designing website layout...</span>
             </div>
-            <div className="progress-step">
-              <span className="step-icon">📝</span>
-              <span>Creating authentic content...</span>
+            <div className="flex items-center space-x-4 p-4 bg-white/10 rounded-lg glass slide-up" style={{ animationDelay: '0.2s' }}>
+              <span className="text-2xl">📝</span>
+              <span className="text-lg">Creating authentic content...</span>
             </div>
-            <div className="progress-step">
-              <span className="step-icon">🔗</span>
-              <span>Building functional pages...</span>
+            <div className="flex items-center space-x-4 p-4 bg-white/10 rounded-lg glass slide-up" style={{ animationDelay: '0.3s' }}>
+              <span className="text-2xl">🔗</span>
+              <span className="text-lg">Building functional pages...</span>
             </div>
-            <div className="progress-step">
-              <span className="step-icon">⚡</span>
-              <span>Adding interactive features...</span>
+            <div className="flex items-center space-x-4 p-4 bg-white/10 rounded-lg glass slide-up" style={{ animationDelay: '0.4s' }}>
+              <span className="text-2xl">⚡</span>
+              <span className="text-lg">Adding interactive features...</span>
             </div>
           </div>
-          <p className="loading-subtext">Every button will work, every link will lead somewhere meaningful</p>
+          <p className="text-xl mt-8 max-w-2xl leading-relaxed text-white/90">
+            Every button will work, every link will lead somewhere meaningful
+          </p>
         </div>
       )}
 
       {/* Welcome State */}
       {!currentWebsite && !isGenerating && (
-        <div className="welcome-state">
-          <div className="welcome-icon">∞</div>
-          <h1>Welcome to Infinite Websites</h1>
-          <p>
+        <div className="flex flex-col items-center justify-center min-h-[80vh] text-white text-center p-8">
+          <div className="text-8xl mb-8 opacity-90 animate-bounce-subtle">∞</div>
+          <h1 className="text-5xl font-bold mb-6 text-gradient">Welcome to Infinite Websites</h1>
+          <p className="text-xl max-w-3xl mb-12 leading-relaxed text-white/90">
             Experience complete, functional business websites where every button works and every link leads somewhere meaningful. 
             Each site is a fully self-contained experience with working forms, shopping carts, booking systems, and more.
           </p>
-          <div className="welcome-features">
-            <div className="feature-item">
-              <span className="feature-icon">🛒</span>
-              <span>Functional shopping carts</span>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12 max-w-4xl">
+            <div className="flex items-center space-x-3 p-4 glass rounded-lg">
+              <span className="text-2xl">🛒</span>
+              <span className="text-lg">Functional shopping carts</span>
             </div>
-            <div className="feature-item">
-              <span className="feature-icon">📅</span>
-              <span>Working booking systems</span>
+            <div className="flex items-center space-x-3 p-4 glass rounded-lg">
+              <span className="text-2xl">📅</span>
+              <span className="text-lg">Working booking systems</span>
             </div>
-            <div className="feature-item">
-              <span className="feature-icon">📧</span>
-              <span>Contact forms that submit</span>
+            <div className="flex items-center space-x-3 p-4 glass rounded-lg">
+              <span className="text-2xl">📧</span>
+              <span className="text-lg">Contact forms that submit</span>
             </div>
-            <div className="feature-item">
-              <span className="feature-icon">🔄</span>
-              <span>Internal page navigation</span>
+            <div className="flex items-center space-x-3 p-4 glass rounded-lg">
+              <span className="text-2xl">🔄</span>
+              <span className="text-lg">Internal page navigation</span>
             </div>
           </div>
           <button
             onClick={() => generateWebsite()}
-            className="start-journey-button"
+            className="px-8 py-4 text-xl bg-white text-infinity-purple rounded-2xl font-bold transition-all duration-300 hover:-translate-y-2 hover:shadow-glow-lg"
           >
             Generate Your First Website
           </button>
@@ -360,295 +406,14 @@ const InfiniteWebsiteGenerator = () => {
 
       {/* Generated Website Display */}
       {currentWebsite && !isGenerating && (
-        <SelfContainedWebsite 
-          websiteData={currentWebsite}
-          onExploreAnother={handleExploreAnother}
-        />
+        <div className="fade-in">
+          <SelfContainedWebsite 
+            websiteData={currentWebsite}
+            onExploreAnother={handleExploreAnother}
+          />
+        </div>
       )}
 
-      {/* Embedded Styles */}
-      <style jsx>{`
-        .infinite-website-generator {
-          min-height: 100vh;
-          background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        }
-
-        .generator-controls {
-          position: sticky;
-          top: 0;
-          background: rgba(255, 255, 255, 0.95);
-          backdrop-filter: blur(10px);
-          border-bottom: 1px solid rgba(0, 0, 0, 0.1);
-          padding: 1rem 2rem;
-          display: flex;
-          justify-content: space-between;
-          align-items: center;
-          z-index: 1000;
-        }
-
-        .generator-brand {
-          display: flex;
-          align-items: center;
-          gap: 0.5rem;
-          font-weight: bold;
-          font-size: 1.25rem;
-        }
-
-        .brand-icon {
-          font-size: 2rem;
-          color: #667eea;
-        }
-
-        .generation-counter {
-          background: #667eea;
-          color: white;
-          padding: 0.25rem 0.5rem;
-          border-radius: 1rem;
-          font-size: 0.875rem;
-        }
-
-        .control-group {
-          display: flex;
-          align-items: center;
-          gap: 1rem;
-        }
-
-        .control-button {
-          padding: 0.5rem 1rem;
-          border: none;
-          border-radius: 0.5rem;
-          background: #667eea;
-          color: white;
-          cursor: pointer;
-          transition: all 0.2s;
-          font-weight: 500;
-        }
-
-        .control-button:hover {
-          background: #5a67d8;
-          transform: translateY(-1px);
-        }
-
-        .control-button:disabled {
-          opacity: 0.6;
-          cursor: not-allowed;
-          transform: none;
-        }
-
-        .metrics-dashboard {
-          background: rgba(0, 0, 0, 0.8);
-          color: white;
-          padding: 1.5rem;
-          margin: 1rem 2rem;
-          border-radius: 1rem;
-        }
-
-        .metrics-grid {
-          display: grid;
-          grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-          gap: 1rem;
-          margin-top: 1rem;
-        }
-
-        .metric-item {
-          text-align: center;
-        }
-
-        .metric-value {
-          font-size: 2rem;
-          font-weight: bold;
-          color: #667eea;
-        }
-
-        .metric-label {
-          font-size: 0.875rem;
-          opacity: 0.8;
-        }
-
-        .error-banner {
-          background: #fed7d7;
-          color: #c53030;
-          padding: 1rem 2rem;
-          display: flex;
-          justify-content: space-between;
-          align-items: center;
-        }
-
-        .generation-loading {
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          justify-content: center;
-          min-height: 80vh;
-          color: white;
-          text-align: center;
-          padding: 2rem;
-        }
-
-        .loading-animation {
-          margin-bottom: 2rem;
-        }
-
-        .loading-spinner {
-          width: 80px;
-          height: 80px;
-          border: 4px solid rgba(255, 255, 255, 0.3);
-          border-top: 4px solid white;
-          border-radius: 50%;
-          animation: spin 1s linear infinite;
-        }
-
-        @keyframes spin {
-          0% { transform: rotate(0deg); }
-          100% { transform: rotate(360deg); }
-        }
-
-        .generation-loading h2 {
-          font-size: 2.5rem;
-          margin-bottom: 2rem;
-          font-weight: bold;
-        }
-
-        .loading-progress {
-          display: flex;
-          flex-direction: column;
-          gap: 1rem;
-          margin: 2rem 0;
-          max-width: 400px;
-        }
-
-        .progress-step {
-          display: flex;
-          align-items: center;
-          gap: 1rem;
-          padding: 1rem;
-          background: rgba(255, 255, 255, 0.1);
-          border-radius: 0.5rem;
-          animation: fadeInUp 0.5s ease-out;
-        }
-
-        .step-icon {
-          font-size: 1.5rem;
-        }
-
-        @keyframes fadeInUp {
-          from {
-            opacity: 0;
-            transform: translateY(20px);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
-        }
-
-        .loading-subtext {
-          font-size: 1.1rem;
-          opacity: 0.9;
-          line-height: 1.6;
-          max-width: 600px;
-        }
-
-        .welcome-state {
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          justify-content: center;
-          min-height: 80vh;
-          color: white;
-          text-align: center;
-          padding: 2rem;
-        }
-
-        .welcome-icon {
-          font-size: 6rem;
-          margin-bottom: 2rem;
-          opacity: 0.9;
-        }
-
-        .welcome-state h1 {
-          font-size: 3.5rem;
-          margin-bottom: 1.5rem;
-          font-weight: bold;
-        }
-
-        .welcome-state > p {
-          font-size: 1.3rem;
-          max-width: 700px;
-          margin-bottom: 3rem;
-          opacity: 0.9;
-          line-height: 1.6;
-        }
-
-        .welcome-features {
-          display: grid;
-          grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-          gap: 1.5rem;
-          margin-bottom: 3rem;
-          max-width: 800px;
-        }
-
-        .feature-item {
-          display: flex;
-          align-items: center;
-          gap: 1rem;
-          padding: 1rem;
-          background: rgba(255, 255, 255, 0.1);
-          border-radius: 0.5rem;
-          backdrop-filter: blur(5px);
-        }
-
-        .feature-icon {
-          font-size: 1.5rem;
-        }
-
-        .start-journey-button {
-          padding: 1.5rem 3rem;
-          font-size: 1.3rem;
-          background: white;
-          color: #667eea;
-          border: none;
-          border-radius: 2rem;
-          cursor: pointer;
-          font-weight: bold;
-          transition: all 0.3s;
-          box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-        }
-
-        .start-journey-button:hover {
-          transform: translateY(-2px);
-          box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
-        }
-
-        @media (max-width: 768px) {
-          .generator-controls {
-            flex-direction: column;
-            gap: 1rem;
-            padding: 1rem;
-          }
-
-          .control-group {
-            width: 100%;
-            justify-content: center;
-          }
-
-          .welcome-state h1 {
-            font-size: 2.5rem;
-          }
-
-          .generation-loading h2 {
-            font-size: 2rem;
-          }
-
-          .welcome-features {
-            grid-template-columns: 1fr;
-          }
-
-          .loading-progress {
-            max-width: 300px;
-          }
-        }
-      `}</style>
     </div>
   );
 };

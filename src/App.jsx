@@ -7,28 +7,40 @@ function App() {
   const [activeDemo, setActiveDemo] = useState('browser');
 
   const DemoSelector = () => (
-    <div className="fixed top-4 left-4 z-50 bg-white rounded-lg shadow-lg p-4">
-      <h3 className="font-semibold mb-2">Choose Demo:</h3>
-      <div className="space-y-2">
+    <div className="fixed top-6 left-6 z-50 modern-card p-5 min-w-[280px] fade-in">
+      <h3 className="font-bold text-lg mb-3 text-gradient">∞ Choose Experience</h3>
+      <div className="space-y-3">
         <button
           onClick={() => setActiveDemo('browser')}
-          className={`block w-full text-left px-3 py-2 rounded ${
+          className={`w-full text-left p-3 rounded-lg transition-all duration-200 ${
             activeDemo === 'browser' 
-              ? 'bg-blue-500 text-white' 
-              : 'bg-gray-100 hover:bg-gray-200'
+              ? 'bg-gradient-infinity text-white shadow-glow' 
+              : 'bg-slate-50 hover:bg-slate-100 text-slate-700 hover:scale-102'
           }`}
         >
-          Infinite AI Browser
+          <div className="flex items-center space-x-3">
+            <span className="text-xl">🌐</span>
+            <div>
+              <div className="font-semibold">Infinite AI Browser</div>
+              <div className="text-sm opacity-75">Click to generate new sites</div>
+            </div>
+          </div>
         </button>
         <button
           onClick={() => setActiveDemo('generator')}
-          className={`block w-full text-left px-3 py-2 rounded ${
+          className={`w-full text-left p-3 rounded-lg transition-all duration-200 ${
             activeDemo === 'generator' 
-              ? 'bg-blue-500 text-white' 
-              : 'bg-gray-100 hover:bg-gray-200'
+              ? 'bg-gradient-infinity text-white shadow-glow' 
+              : 'bg-slate-50 hover:bg-slate-100 text-slate-700 hover:scale-102'
           }`}
         >
-          Original Generator
+          <div className="flex items-center space-x-3">
+            <span className="text-xl">⚡</span>
+            <div>
+              <div className="font-semibold">Complete Website Generator</div>
+              <div className="text-sm opacity-75">Full functional business sites</div>
+            </div>
+          </div>
         </button>
       </div>
     </div>

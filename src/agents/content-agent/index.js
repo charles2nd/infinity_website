@@ -3,11 +3,11 @@
  * Produces realistic, authentic business content
  */
 
-const NameGenerator = require('./business-names/name-generator');
-const CopyGenerator = require('./copy-templates/copy-generator');
-const CatalogGenerator = require('./product-catalogs/catalog-generator');
-const TestimonialGenerator = require('./testimonials/testimonial-generator');
-const TeamGenerator = require('./team-profiles/team-generator');
+import NameGenerator from './business-names/name-generator.js';
+import CopyGenerator from './copy-templates/copy-generator.js';
+import CatalogGenerator from './product-catalogs/catalog-generator.js';
+import TestimonialGenerator from './testimonials/testimonial-generator.js';
+import TeamGenerator from './team-profiles/team-generator.js';
 
 class ContentGenerationAgent {
   constructor() {
@@ -253,4 +253,4 @@ class ContentGenerationAgent {
   }
 }
 
-module.exports = ContentGenerationAgent;
+export default ContentGenerationAgent;

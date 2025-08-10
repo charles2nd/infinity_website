@@ -616,4 +616,4 @@ class CatalogGenerator {
   }
 }
 
-module.exports = CatalogGenerator;
+export default CatalogGenerator;

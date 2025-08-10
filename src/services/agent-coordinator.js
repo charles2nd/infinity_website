@@ -3,7 +3,7 @@
  * Coordinates the Design, Content, UI Details, and Classifier agents
  */
 
-import DesignAgent from '../agents/design-agent/index.js';
+import { DesignAgent } from '../agents/design-agent/index.js';
 import ContentAgent from '../agents/content-agent/index.js';
 import UIDetailsAgent from '../agents/ui-details-agent/index.js';
 import ClassifierAgent from '../agents/classifier-agent/index.js';

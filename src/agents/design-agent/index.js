@@ -1,7 +1,7 @@
 // Main Design Agent Controller
 // Orchestrates the generation of unique, contextual website designs
 
-import { businessDesignMapping, getDesignOptions, getRandomLayout, getRandomColorScheme, getRandomTypography } from '../data/design-patterns/business-design-mapping.js';
+import { businessDesignMapping, getDesignOptions, getRandomLayout, getRandomColorScheme, getRandomTypography } from '../../data/design-patterns/business-design-mapping.js';
 import { colorSchemes, getColorScheme, generateColorClasses, generateAccessibleColorPair } from './color-schemes/color-generator.js';
 import { typographySystems, getTypographySystem, generateTypographyClasses, generateAccessibleTypography } from './typography/font-system.js';
 import { layoutPatterns, getLayoutPattern, generateLayoutStructure, generateLayoutVariation } from './layouts/layout-generator.js';
